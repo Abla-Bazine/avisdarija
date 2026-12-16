@@ -133,6 +133,16 @@ sans le texte des avis. L'API refuse les avis vides ou trop longs (422) et fonct
 HTTPS avec un certificat local. La suite pytest compte 26 tests (nettoyage, qualité du
 modèle, API), tous verts.
 
+**Image Docker.** `avisdarija-api:2` est construite (686 Mo) et testée en conteneur : elle
+charge le modèle v2, tourne sous un utilisateur sans privilèges (uid 10001), répond 200 avec
+une clé et 401 sans clé. L'image ne contient aucune clé : elles arrivent par `--env-file` en
+local et par un Secret dans Kubernetes. Les images `:1` et `:2` ne diffèrent que par leur
+dernière couche (le modèle), donc la seconde se construit en quelques secondes.
+
+**Kubernetes (kind).** Les manifestes (2 réplicas, mise à jour progressive sans coupure,
+sondes `/health`, Secret, limites de ressources) et le script `k8s/deployer.ps1` sont prêts.
+Le cluster n'a pas pu tourner sur ce PC : voir la section 7.
+
 ## 5. La boucle de dérive, exécutée de bout en bout
 
 Scénario lancé le 16/12/2026 avec l'API, le serveur Prefect, le déploiement Prefect et Node-RED :
@@ -176,9 +186,16 @@ Le PC a 8 Go de RAM et peu de place disque. Les choix pour s'y adapter :
 - Toutes les bases sont en SQLite (MLflow, Prefect, Django) : aucun serveur de base de données à faire tourner.
 - On réutilise l'environnement Python des TP plutôt que d'en créer un nouveau.
 - On lance seulement les services utiles à chaque étape. Pendant le réentraînement, la RAM libre est descendue à 0,25 Go.
-- Docker : quand sa machine virtuelle (5 Go réservés) tourne en même temps que le reste,
-  Windows agrandit son fichier d'échange jusqu'à 10 Go, et la place libre sur C: tombe
-  de 8,9 à 2,3 Go. Le script `k8s/deployer.ps1` vérifie donc la place disque à chaque étape.
+- Docker : sa machine virtuelle réserve 5 Go de RAM (réglage d'un autre projet du poste).
+  Rien qu'au démarrage de Docker, Windows agrandit son fichier d'échange, et la place libre sur
+  C: passe de 10,9 à 7,4 Go. La construction de l'image tient (minimum 7,3 Go). En revanche,
+  la création du cluster kind ajoute un nœud Kubernetes complet : le fichier d'échange monte
+  à 14,3 Go et C: tombe à 2,27 Go. Le déploiement a été arrêté et le cluster supprimé, avant
+  que Windows ne manque de place. Tout revient dès que Docker est arrêté.
+  Pour faire tourner kind sur ce poste, il faudrait au choix : baisser la mémoire de la
+  machine virtuelle (`memory=3GB` dans `.wslconfig`), purger les 37 Go d'images Docker des
+  anciens projets, ou exécuter le script sur une machine plus grande. Le script
+  `k8s/deployer.ps1` vérifie la place disque à chaque étape et s'arrête sous 2 Go.
 
 ## 8. Limites
 

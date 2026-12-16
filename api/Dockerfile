@@ -15,7 +15,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 
 WORKDIR /app
 COPY api/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Delai et nouvelles tentatives : la connexion du poste peut etre lente (echec constate sans).
+RUN pip install --no-cache-dir --default-timeout=120 --retries 10 -r requirements.txt
 
 # Code partage avec le pipeline (nettoyage de la darija, construction du pipeline)
 COPY src/__init__.py src/text_clean.py src/modeles.py ./src/

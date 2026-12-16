@@ -156,9 +156,16 @@ kubectl rollout undo deployment/avisdarija-api
 .\k8s\deployer.ps1 -Nettoyer  # supprime le cluster et les images (rend la place disque)
 ```
 
-Le script vérifie la place sur C: et s'arrête sous 2 Go. Sur ce PC, il faut d'abord
-fermer le navigateur et les autres projets Docker. La machine virtuelle de Docker réserve
-5 Go de RAM, et quand la RAM sature, Windows agrandit son fichier d'échange sur le disque.
+Le script vérifie la place sur C: et s'arrête sous 2 Go.
+
+État sur ce PC (16/12/2026) : l'image se construit et fonctionne en conteneur
+(`docker run --env-file api/.env -p 8012:8000 avisdarija-api:2`). Le cluster kind, lui, fait
+saturer la RAM : Windows agrandit son fichier d'échange et C: tombe à 2,3 Go. Avant de le
+relancer, il faut fermer le navigateur, arrêter les conteneurs des autres projets
+(`docker stop airbyte-abctl-control-plane`), et soit baisser `memory` dans
+`C:\Users\pc\.wslconfig` (5 Go aujourd'hui, réglage partagé avec un autre projet), soit
+libérer de la place en purgeant les anciennes images Docker. Arrêter Docker Desktop après
+usage rend la place.
 
 ## Explorer les données dans Orange
 
