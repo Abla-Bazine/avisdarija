@@ -128,8 +128,8 @@ stages:
       size: 417
     - path: src/explain.py
       hash: md5
-      md5: 1c339737c86d62560e85424190b06b56
-      size: 4345
+      md5: 719ea4dbcd8dcd554511c9a01a063598
+      size: 4348
     params:
       params.yaml:
         explain:
@@ -137,15 +137,15 @@ stages:
     outs:
     - path: reports/figures/shap_global_negatif.png
       hash: md5
-      md5: 9a0a2bcb82b90886383cb2ab3e059e63
-      size: 23193
+      md5: c8b21f6358174cd0e2e7be1026e2b4f0
+      size: 23374
     - path: reports/figures/shap_global_positif.png
       hash: md5
-      md5: b08e507dbd4eca7a8547c0e36463c23d
-      size: 22963
+      md5: 249f98ae66da30f2d1a46e6074932717
+      size: 22589
     - path: reports/figures/shap_local_arabe.html
       hash: md5
-      md5: 230377fcc80141d4c7334d456ad8e1b3
+      md5: a12bc22ff19db60adc523055fe9bcb04
       size: 149615
     - path: reports/figures/shap_local_arabe.png
       hash: md5
@@ -153,16 +153,16 @@ stages:
       size: 15529
     - path: reports/figures/shap_local_arabizi.html
       hash: md5
-      md5: 2bf2037dc2d48978cbdb88ec8e3c4fb2
-      size: 123363
+      md5: 601788c851260a74427ce23ceb563598
+      size: 209345
     - path: reports/figures/shap_local_arabizi.png
       hash: md5
-      md5: bcfb7641d111def1f8c8012947ca7288
-      size: 14961
+      md5: 3091f340123c84a8c74659296f5c3786
+      size: 18237
     - path: reports/shap.json
       hash: md5
-      md5: e028c3b6867b39ce5bb3a1c91799b982
-      size: 2506
+      md5: a866a2b9f3ba2647df15c9ecf60b3284
+      size: 2696
   fairness:
     cmd: python -m src.fairness
     deps:
@@ -195,3 +195,19 @@ stages:
       hash: md5
       md5: 930f454c40553e5f5fdca5f9ac49bcd1
       size: 14484
+  orange:
+    cmd: python -m src.orange_export
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: f1780d407cb5e1ab56e058163459bb13
+      size: 2535045
+    - path: src/orange_export.py
+      hash: md5
+      md5: 2a09d8abf4992c6dd8bea3f7dea1d0df
+      size: 2530
+    outs:
+    - path: orange/avis_orange.tab
+      hash: md5
+      md5: 96a8c40066f0da9b380f016562aab217
+      size: 878884

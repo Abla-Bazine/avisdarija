@@ -35,8 +35,8 @@ def main():
     mlflow, infos, pipe = charger_champion()
     test = pd.read_csv(DATA_PROC / "test.csv", keep_default_na=False)
     test = test[test["texte"].str.split().str.len().between(2, 40)]
-    echantillon = test.groupby("label", group_keys=False).apply(
-        lambda g: g.sample(P["explain"]["n_examples"] // 3, random_state=P["data"]["seed"]))
+    echantillon = test.groupby("label").sample(n=P["explain"]["n_examples"] // 3,
+                                               random_state=P["data"]["seed"])
 
     explainer = shap.Explainer(lambda textes: pipe.predict_proba(list(textes)),
                                shap.maskers.Text(r"\W+"), output_names=CLASSES)

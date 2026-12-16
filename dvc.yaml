@@ -14,6 +14,15 @@ stages:
       - reports/data_stats.json:
           cache: false
 
+  orange:
+    cmd: python -m src.orange_export
+    deps:
+      - data/processed/train.csv
+      - src/orange_export.py
+    outs:
+      - orange/avis_orange.tab:
+          cache: false
+
   train:
     cmd: python -m src.train
     deps:
