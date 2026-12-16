@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, f1_score
 
-from src.config import CLASSES, DATA_PROC, FIGURES
+from src.config import CLASSES, DATA_PROC, FIGURES, params
 from src.outils import charger_champion, ecrire_json, plt
 
 
@@ -37,7 +37,18 @@ def main():
         "myc_part_neutre": float((proba_m.argmax(1) == i_neu).mean()),
     }
     metriques = {k: round(float(v), 4) for k, v in metriques.items()}
+
+    # Reference de surveillance = le trafic que le modele est cense connaitre. Version 1 : MDMD.
+    # Si le modele a appris aussi le trafic MYC (version 2), on mesure sur les deux tests,
+    # sinon le style MYC (textes longs) serait toujours vu comme une derive : boucle sans fin.
+    avec_myc = params()["data"]["include_myc_traffic"]
+    proba_ref = np.vstack([proba, proba_m]) if avec_myc else proba
+    textes_ref = pd.concat([test["texte"], myc["texte"]]) if avec_myc else test["texte"]
     reference = {
+        "donnees": "MDMD + MYC" if avec_myc else "MDMD",
+        "mots_moyens": round(float(textes_ref.str.split().str.len().mean()), 2),
+        "part_neutre": round(float((proba_ref.argmax(1) == i_neu).mean()), 4),
+        "confiance_moyenne": round(float(proba_ref.max(1).mean()), 4),
         "confiance_moyenne_mdmd": round(float(proba.max(1).mean()), 4),
         "confiance_moyenne_myc": round(float(proba_m.max(1).mean()), 4),
         "mots_moyens_mdmd": round(float(test["texte"].str.split().str.len().mean()), 2),

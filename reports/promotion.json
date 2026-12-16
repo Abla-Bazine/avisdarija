@@ -1,5 +1,6 @@
 {
-  "version": 1,
+  "version": 2,
   "promu": true,
+  "inchange": true,
   "remplace": null
 }

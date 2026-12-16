@@ -24,24 +24,24 @@ stages:
         data:
           seed: 42
           test_size: 0.2
-          include_myc_traffic: false
+          include_myc_traffic: true
     outs:
     - path: data/processed
       hash: md5
-      md5: 5a19104df456e20f0bcd072affde7293.dir
-      size: 9381079
+      md5: f4e339c1b118f376a12008244a9b0f66.dir
+      size: 11900515
       nfiles: 5
     - path: reports/data_stats.json
       hash: md5
-      md5: 7f06e06c839ae0e1f788b6703e88e8ee
-      size: 898
+      md5: 99b88a519323180a170b2df45be434f5
+      size: 900
   train:
     cmd: python -m src.train
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: f1780d407cb5e1ab56e058163459bb13
-      size: 2535045
+      md5: 4eac9fe43495ba6608203ecd5302081c
+      size: 5054481
     - path: src/modeles.py
       hash: md5
       md5: 311d569e296fdf26b5bd69e2f6d34330
@@ -63,7 +63,7 @@ stages:
           - lrl1
           - lrl2
           metric: macro_f1
-        data.include_myc_traffic: false
+        data.include_myc_traffic: true
         data.seed: 42
         ebm:
           k_features: 300
@@ -77,12 +77,12 @@ stages:
     outs:
     - path: reports/figures/ebm_importances.png
       hash: md5
-      md5: 6c453beb5f96c437ea3ee21e17b40684
-      size: 19320
+      md5: e8f140170839e2ae1b4a5a7d92b0925a
+      size: 19387
     - path: reports/train.json
       hash: md5
-      md5: 4ce282fc21617aabeac7c6a01d24bf50
-      size: 417
+      md5: bb9d43664cb40e8e8198ed881bf88211
+      size: 431
   evaluate:
     cmd: python -m src.evaluate
     deps:
@@ -96,25 +96,28 @@ stages:
       size: 631336
     - path: reports/train.json
       hash: md5
-      md5: 4ce282fc21617aabeac7c6a01d24bf50
-      size: 417
+      md5: bb9d43664cb40e8e8198ed881bf88211
+      size: 431
     - path: src/evaluate.py
       hash: md5
-      md5: b9f5ea60b26312040ff66ca4336c084f
-      size: 3087
+      md5: 14c2e68dfdb952b924ee55770591db55
+      size: 3878
+    params:
+      params.yaml:
+        data.include_myc_traffic: true
     outs:
     - path: reports/figures/confusion_mdmd.png
       hash: md5
-      md5: 4d7289a24ce010d88f38133307f60bac
-      size: 18860
+      md5: 25faa369ef19847144a4335b6131c951
+      size: 19560
     - path: reports/metrics.json
       hash: md5
-      md5: 98271802068a9573ca1f418c21a8cc96
-      size: 235
+      md5: 012436d2c98390e8fa8f67787ca48ad7
+      size: 236
     - path: reports/reference.json
       hash: md5
-      md5: 0f554b66dca5694a705551692776f97c
-      size: 239
+      md5: c71819e8d87f36b6a2ee03726799a855
+      size: 346
   explain:
     cmd: python -m src.explain
     deps:
@@ -124,8 +127,8 @@ stages:
       size: 631336
     - path: reports/train.json
       hash: md5
-      md5: 4ce282fc21617aabeac7c6a01d24bf50
-      size: 417
+      md5: bb9d43664cb40e8e8198ed881bf88211
+      size: 431
     - path: src/explain.py
       hash: md5
       md5: 719ea4dbcd8dcd554511c9a01a063598
@@ -137,32 +140,32 @@ stages:
     outs:
     - path: reports/figures/shap_global_negatif.png
       hash: md5
-      md5: c8b21f6358174cd0e2e7be1026e2b4f0
-      size: 23374
+      md5: 5b081ca22413a5ca7694460429fe74aa
+      size: 21852
     - path: reports/figures/shap_global_positif.png
       hash: md5
-      md5: 249f98ae66da30f2d1a46e6074932717
-      size: 22589
+      md5: 230409a42da6af8757383bb186050674
+      size: 21362
     - path: reports/figures/shap_local_arabe.html
       hash: md5
-      md5: a12bc22ff19db60adc523055fe9bcb04
-      size: 149615
+      md5: 4eeac54e772dc4d42d2805632da6558a
+      size: 149745
     - path: reports/figures/shap_local_arabe.png
       hash: md5
-      md5: 59f0b5e610df0a4f35adafe2a0cf79b3
-      size: 15529
+      md5: 4c76948d8f7f268d10ae9f9f3cca8fce
+      size: 15585
     - path: reports/figures/shap_local_arabizi.html
       hash: md5
-      md5: 601788c851260a74427ce23ceb563598
-      size: 209345
+      md5: b4506ca3263359c975c0210806e3a87c
+      size: 246604
     - path: reports/figures/shap_local_arabizi.png
       hash: md5
-      md5: 3091f340123c84a8c74659296f5c3786
-      size: 18237
+      md5: ed0cdc095111cbcb2b991ade2d1e4656
+      size: 18511
     - path: reports/shap.json
       hash: md5
-      md5: a866a2b9f3ba2647df15c9ecf60b3284
-      size: 2696
+      md5: 61da3c2e158f5685a673bf7da1d048b0
+      size: 2752
   fairness:
     cmd: python -m src.fairness
     deps:
@@ -176,8 +179,8 @@ stages:
       size: 631336
     - path: reports/train.json
       hash: md5
-      md5: 4ce282fc21617aabeac7c6a01d24bf50
-      size: 417
+      md5: bb9d43664cb40e8e8198ed881bf88211
+      size: 431
     - path: src/fairness.py
       hash: md5
       md5: 2033997de2a17eb751032a046ca90c48
@@ -189,19 +192,19 @@ stages:
     outs:
     - path: reports/fairness.json
       hash: md5
-      md5: f7192cdf0810f23ca5910162f7e51783
+      md5: a0ebf30b9be27281313b9378917c215d
       size: 562
     - path: reports/figures/equite_ecriture.png
       hash: md5
-      md5: 930f454c40553e5f5fdca5f9ac49bcd1
-      size: 14484
+      md5: 007f49d754431aaf9f296a5763bff8dd
+      size: 14993
   orange:
     cmd: python -m src.orange_export
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: f1780d407cb5e1ab56e058163459bb13
-      size: 2535045
+      md5: 4eac9fe43495ba6608203ecd5302081c
+      size: 5054481
     - path: src/orange_export.py
       hash: md5
       md5: 2a09d8abf4992c6dd8bea3f7dea1d0df

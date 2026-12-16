@@ -1,28 +1,28 @@
 {
   "mdmd_par_ecriture": {
     "arabe": {
-      "macro_f1": 0.6734,
-      "exactitude": 0.691,
-      "part_negatif": 0.3067
+      "macro_f1": 0.6616,
+      "exactitude": 0.6685,
+      "part_negatif": 0.4215
     },
     "arabizi": {
-      "macro_f1": 0.6888,
-      "exactitude": 0.7294,
-      "part_negatif": 0.1419
+      "macro_f1": 0.6964,
+      "exactitude": 0.7302,
+      "part_negatif": 0.1614
     }
   },
-  "mdmd_ecart_macro_f1": 0.0154,
+  "mdmd_ecart_macro_f1": 0.0349,
   "myc_par_ecriture": {
     "arabe": {
-      "exactitude": 0.5738,
-      "part_negatif": 0.7235
+      "exactitude": 0.9209,
+      "part_negatif": 0.564
     },
     "arabizi": {
-      "exactitude": 0.5664,
-      "part_negatif": 0.5068
+      "exactitude": 0.9187,
+      "part_negatif": 0.3011
     }
   },
-  "myc_ecart_exactitude": 0.0074,
+  "myc_ecart_exactitude": 0.0022,
   "seuil": 0.05,
   "equite_ok": true
 }

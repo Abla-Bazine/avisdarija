@@ -125,11 +125,13 @@ def tracer(route: str, r: dict):
 
 @app.get("/health")
 def sante():
+    verifier_mise_a_jour()
     return {"statut": "ok", "version_modele": ETAT["meta"]["version"]}
 
 
 @app.get("/v1/modele", dependencies=[Depends(verifier_cle)])
 def modele():
+    verifier_mise_a_jour()
     m = ETAT["meta"]
     return {k: m[k] for k in ("nom", "version", "donnees", "exporte_le", "metriques", "reference")}
 
@@ -148,7 +150,7 @@ def explain(avis: Avis):
     de la classe predite. Meme idee que SHAP (etape explain du pipeline), en plus rapide."""
     debut = time.perf_counter()
     k, proba, probas = predire(avis.texte)
-    mots = re.findall(r"\S+", avis.texte)[:60]
+    mots = re.findall(r"\w+", avis.texte)[:60]          # mots sans ponctuation (\w couvre l'arabe)
     variantes = [" ".join(mots[:i] + mots[i + 1:]) or " " for i in range(len(mots))]
     sans = ETAT["modele"].predict_proba(variantes)[:, k] if variantes else []
     poids = sorted(({"mot": m, "poids": round(float(proba[k] - p), 4)} for m, p in zip(mots, sans)),

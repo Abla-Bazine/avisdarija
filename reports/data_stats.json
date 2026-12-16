@@ -1,16 +1,16 @@
 {
   "train": {
-    "lignes": 25109,
+    "lignes": 34493,
     "labels": {
       "neutre": 12634,
-      "negatif": 7030,
-      "positif": 5445
+      "negatif": 11599,
+      "positif": 10260
     },
     "ecriture": {
-      "arabizi": 14485,
-      "arabe": 10624
+      "arabe": 17546,
+      "arabizi": 16947
     },
-    "mots_moyens": 5.2
+    "mots_moyens": 7.2
   },
   "test": {
     "lignes": 6278,

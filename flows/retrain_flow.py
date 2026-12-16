@@ -71,6 +71,9 @@ def reentrainement(inclure_trafic: bool = True) -> dict:
     decision = promotion()
     if not decision["promu"]:
         raise ValueError(f"Promotion refusee : {decision['raisons']}")
+    if decision.get("inchange"):
+        log.info("Donnees et parametres inchanges : la version %s reste en production", decision["version"])
+        return {**scores, **decision}
     log.info("Version %s en production (remplace %s)", decision["version"], decision.get("remplace"))
     return {**scores, **decision}
 

@@ -49,6 +49,8 @@ stages:
       - data/processed/test.csv
       - data/processed/myc_test.csv
       - src/evaluate.py
+    params:
+      - data.include_myc_traffic
     metrics:
       - reports/metrics.json:
           cache: false

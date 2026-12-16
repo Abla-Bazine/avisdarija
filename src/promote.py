@@ -73,7 +73,12 @@ def promouvoir(mlflow, client) -> dict:
     if not eq["equite_ok"]:
         raisons.append(f"ecart d'ecriture {eq['mdmd_ecart_macro_f1']} > {eq['seuil']}")
     prod = version_alias(client, "production")
-    if prod is not None and prod.version != v:
+    if prod is not None and str(prod.version) == v:          # rien de nouveau (dvc repro sans changement)
+        decision = {"version": int(v), "promu": True, "inchange": True, "remplace": None}
+        print(f"Version {v} deja en production : rien a faire")
+        ecrire_json("promotion.json", decision)
+        return decision
+    if prod is not None:
         myc_prod, mdmd_prod = float(prod.tags["myc_exactitude"]), float(prod.tags["mdmd_macro_f1"])
         if m["myc_exactitude"] <= myc_prod:
             raisons.append(f"MYC {m['myc_exactitude']} <= production {myc_prod}")
@@ -85,12 +90,12 @@ def promouvoir(mlflow, client) -> dict:
         decision = {"version": int(v), "promu": False, "raisons": raisons}
         print(f"Version {v} refusee : " + " ; ".join(raisons))
     else:
-        if prod is not None and prod.version != v:
+        if prod is not None:
             client.set_registered_model_alias(NOM_MODELE, "precedente", prod.version)
         client.set_registered_model_alias(NOM_MODELE, "production", v)
         exporter(mlflow, client, v)
         decision = {"version": int(v), "promu": True,
-                    "remplace": int(prod.version) if prod is not None and prod.version != v else None}
+                    "remplace": int(prod.version) if prod is not None else None}
         print(f"Version {v} promue en production")
     ecrire_json("promotion.json", decision)
     return decision

@@ -35,3 +35,7 @@ mobile/.expo/
 
 # Journal de recherche FLAML
 reports/flaml.log
+
+# fichiers generes par Node-RED au premier lancement
+/automation/package.json
+/automation/settings.js

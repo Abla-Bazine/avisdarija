@@ -1,7 +1,7 @@
 data:
   seed: 42
   test_size: 0.2            # part de MDMD gardee pour le test
-  include_myc_traffic: false  # version 1 : false ; version 2 (apres derive) : true
+  include_myc_traffic: true  # version 1 : false ; version 2 (apres derive) : true
 
 features:
   ngram_min: 2              # n-grammes de caracteres, a l'interieur des mots
