@@ -1,0 +1,46 @@
+# Deploiement de l'API sur le cluster kind (TP 9).
+# Mise a jour progressive : un pod a la fois, jamais moins de 2 pods prets -> aucune coupure.
+#   kubectl set image deployment/avisdarija-api api=avisdarija-api:2
+#   kubectl rollout undo deployment/avisdarija-api      (retour arriere)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: avisdarija-api
+  labels: {app: avisdarija-api}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: avisdarija-api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: avisdarija-api}
+    spec:
+      containers:
+        - name: api
+          image: avisdarija-api:1
+          imagePullPolicy: IfNotPresent   # image chargee par "kind load", pas de registre
+          ports:
+            - containerPort: 8000
+          env:
+            - name: API_KEYS
+              valueFrom:
+                secretKeyRef: {name: avisdarija-cles, key: API_KEYS}
+            - name: CORS_ORIGINS
+              value: "http://localhost:8081"
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false

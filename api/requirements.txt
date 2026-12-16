@@ -1,0 +1,12 @@
+# Dependances de l'image de l'API uniquement (pas de MLflow, DVC ni SHAP : image legere).
+# scikit-learn doit etre a la meme version que pour l'entrainement (modele pickle).
+fastapi==0.141.1
+uvicorn==0.54.0
+pydantic==2.13.5
+python-dotenv==1.2.3
+scikit-learn==1.9.1
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+joblib==1.6.0
+lightgbm==4.7.0

@@ -1,0 +1,28 @@
+# Environnement complet du projet (versions exactes de l'environnement des TP).
+# Sur un autre PC :  python -m venv .venv ; .venv\Scripts\pip install -r requirements.txt
+scikit-learn==1.9.1
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.6
+joblib==1.6.0
+PyYAML==6.0.3
+dvc==3.67.1
+mlflow==3.16.1
+FLAML==2.7.0
+lightgbm==4.7.0
+interpret-core==0.7.8
+shap==0.51.0
+fairlearn==0.15.0
+matplotlib==3.11.2
+arabic-reshaper==3.1.0
+python-bidi==0.6.12
+prefect==3.9.2
+fastapi==0.141.1
+uvicorn==0.54.0
+pydantic==2.13.5
+python-dotenv==1.2.3
+trustme==1.2.1
+Django==5.2.20
+requests==2.34.2
+pytest==9.2.0
+httpx==0.28.1

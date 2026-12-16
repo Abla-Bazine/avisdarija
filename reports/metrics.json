@@ -1,0 +1,10 @@
+{
+  "mdmd_macro_f1": 0.689,
+  "mdmd_exactitude": 0.7136,
+  "mdmd_f1_negatif": 0.6376,
+  "mdmd_f1_neutre": 0.7609,
+  "mdmd_f1_positif": 0.6687,
+  "myc_exactitude": 0.5719,
+  "myc_macro_f1": 0.5616,
+  "myc_part_neutre": 0.6732
+}

@@ -1,0 +1,52 @@
+{
+  "train": {
+    "lignes": 25109,
+    "labels": {
+      "neutre": 12634,
+      "negatif": 7030,
+      "positif": 5445
+    },
+    "ecriture": {
+      "arabizi": 14485,
+      "arabe": 10624
+    },
+    "mots_moyens": 5.2
+  },
+  "test": {
+    "lignes": 6278,
+    "labels": {
+      "neutre": 3159,
+      "negatif": 1758,
+      "positif": 1361
+    },
+    "ecriture": {
+      "arabizi": 3699,
+      "arabe": 2579
+    },
+    "mots_moyens": 5.2
+  },
+  "myc_trafic": {
+    "lignes": 9384,
+    "labels": {
+      "positif": 4815,
+      "negatif": 4569
+    },
+    "ecriture": {
+      "arabe": 6922,
+      "arabizi": 2462
+    },
+    "mots_moyens": 12.4
+  },
+  "myc_test": {
+    "lignes": 9385,
+    "labels": {
+      "positif": 4815,
+      "negatif": 4570
+    },
+    "ecriture": {
+      "arabe": 6901,
+      "arabizi": 2484
+    },
+    "mots_moyens": 12.0
+  }
+}

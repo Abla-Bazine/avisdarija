@@ -1,0 +1,11 @@
+{
+  "confiance_moyenne_mdmd": 0.6748,
+  "confiance_moyenne_myc": 0.6426,
+  "mots_moyens_mdmd": 5.19,
+  "mots_moyens_myc": 12.04,
+  "part_par_classe_mdmd": {
+    "negatif": 0.2096,
+    "neutre": 0.6365,
+    "positif": 0.1539
+  }
+}

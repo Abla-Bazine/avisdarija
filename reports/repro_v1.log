@@ -1,0 +1,64 @@
+﻿'data\raw\MDMD.csv.dvc' didn't change, skipping
+'data\raw\MYC.csv.dvc' didn't change, skipping
+Running stage 'prepare':
+> python -m src.prepare
+train        25109 lignes  {'neutre': 12634, 'negatif': 7030, 'positif': 5445}  {'arabizi': 14485, 'arabe': 10624}
+test          6278 lignes  {'neutre': 3159, 'negatif': 1758, 'positif': 1361}  {'arabizi': 3699, 'arabe': 2579}
+myc_trafic    9384 lignes  {'positif': 4815, 'negatif': 4569}  {'arabe': 6922, 'arabizi': 2462}
+myc_test      9385 lignes  {'positif': 4815, 'negatif': 4570}  {'arabe': 6901, 'arabizi': 2484}
+Generating lock file 'dvc.lock'
+Updating lock file 'dvc.lock'
+Running stage 'train':
+> python -m src.train
+Successfully registered model 'avis-darija'.
+Created version '1' of model 'avis-darija'.
+flaml macro-F1 validation = 0.7120  (197 s)  lrl2
+ebm   macro-F1 validation = 0.5388  (147 s)  ebm
+champion : flaml -> avis-darija version 1
+Updating lock file 'dvc.lock'
+Running stage 'evaluate':
+> python -m src.evaluate
+mdmd_macro_f1      0.689
+mdmd_exactitude    0.7136
+mdmd_f1_negatif    0.6376
+mdmd_f1_neutre     0.7609
+mdmd_f1_positif    0.6687
+myc_exactitude     0.5719
+myc_macro_f1       0.5616
+myc_part_neutre    0.6732
+Updating lock file 'dvc.lock'
+Running stage 'explain':
+> python -m src.explain
+positif : tbarklah, الله, dima, khoya, 3lik, ليك, علي, هاد
+negatif : dyal, had, هاد, 3la, غير, wa, ليك, hadi
+Updating lock file 'dvc.lock'
+Running stage 'fairness':
+> python -m src.fairness
+          macro_f1  exactitude  part_negatif
+ecriture                                    
+arabe        0.673       0.691         0.307
+arabizi      0.689       0.729         0.142
+          exactitude  part_negatif
+ecriture                          
+arabe          0.574         0.724
+arabizi        0.566         0.507
+ecart macro-F1 : 0.0154 -> equite_ok = True
+Updating lock file 'dvc.lock'
+To track the changes with git, run:
+	git add dvc.lock
+To enable auto staging, run:
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+DUREE 500 s
+python : 
+Au caractère Ligne:1 : 1203
++ ... REE {0:N0} s" -f $t.TotalSeconds); python -m src.promote 2>&1 | Where ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 166.60it/s]
+Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 126.13it/s]
+api/model/ <- avis-darija version 1
+Version 1 promue en production

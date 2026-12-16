@@ -1,0 +1,27 @@
+{% extends "avis/base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h2>Analyser un avis client</h2>
+  <p><small>Darija en écriture arabe ou en arabizi (lettres latines et chiffres 3, 7, 9).</small></p>
+  <form method="post">{% csrf_token %}
+    {{ form.texte }}
+    {% for e in form.texte.errors %}<p class="erreur">{{ e }}</p>{% endfor %}
+    <button type="submit">Analyser</button>
+  </form>
+</div>
+
+{% if erreur %}<div class="carte erreur">{{ erreur }}</div>{% endif %}
+
+{% if resultat %}
+<div class="carte">
+  <p dir="auto" style="font-size:17px">« {{ resultat.texte }} »</p>
+  <h2 class="{{ resultat.sentiment }}">{{ resultat.get_sentiment_display }}
+    <small>confiance {{ resultat.confiance|floatformat:2 }}</small></h2>
+  <p><span class="badge">{{ resultat.get_ecriture_display }}</span>
+     <span class="badge">modèle v{{ resultat.version_modele }}</span>
+     <span class="badge">réf. {{ resultat.id_requete }}</span></p>
+  <p><small>Mots qui ont pesé (bleu : vers ce sentiment, gris : contre) :</small><br>
+  {% for m in resultat.mots_decisifs %}<span class="mot {% if m.poids > 0 %}pour{% else %}contre{% endif %}" dir="auto">{{ m.mot }}</span>{% endfor %}</p>
+</div>
+{% endif %}
+{% endblock %}

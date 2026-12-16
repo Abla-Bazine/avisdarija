@@ -1,0 +1,17 @@
+{
+  "champion": "flaml",
+  "run_id": "84fc01ac1d924f3e850dcebcb5bff47e",
+  "parent_run_id": "dbdbc56ede424b4ba1678632fd1efe75",
+  "model_uri": "models:/m-f0fadb4ea7e24c508d7b87e51ae20b82",
+  "version_registre": 1,
+  "donnees": "v1 (MDMD)",
+  "val_macro_f1": {
+    "flaml": 0.712,
+    "ebm": 0.5388
+  },
+  "flaml": {
+    "modele": "lrl2",
+    "config": "{'C': np.float64(1.0)}",
+    "essais": "7"
+  }
+}

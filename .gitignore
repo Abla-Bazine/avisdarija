@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Donnees : suivies par DVC, pas par Git
+/data/raw/*.csv
+/data/processed/
+
+# MLflow (base locale et artefacts)
+mlflow.db
+mlartifacts/
+mlruns/
+
+# Secrets et certificats
+.env
+*.pem
+
+# Modele exporte pour l'API (reconstruit par src/promote.py)
+/api/model/*.joblib
+
+# Django
+web/db.sqlite3
+
+# Node-RED (etat local) et application mobile
+automation/node_modules/
+automation/.config*
+automation/*.backup
+automation/.flows*
+mobile/node_modules/
+mobile/.expo/
+
+# Captures temporaires
+*.tmp
+
+# Journal de recherche FLAML
+reports/flaml.log

@@ -1,0 +1,90 @@
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+      - data/raw/MDMD.csv
+      - data/raw/MYC.csv
+      - src/prepare.py
+      - src/text_clean.py
+    params:
+      - data
+    outs:
+      - data/processed
+    metrics:
+      - reports/data_stats.json:
+          cache: false
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - data/processed/train.csv
+      - src/train.py
+      - src/modeles.py
+      - src/text_clean.py
+    params:
+      - data.seed
+      - data.include_myc_traffic
+      - features
+      - automl
+      - ebm
+    outs:
+      - reports/train.json:
+          cache: false
+      - reports/figures/ebm_importances.png:
+          cache: false
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - reports/train.json
+      - data/processed/test.csv
+      - data/processed/myc_test.csv
+      - src/evaluate.py
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    outs:
+      - reports/reference.json:
+          cache: false
+      - reports/figures/confusion_mdmd.png:
+          cache: false
+
+  explain:
+    cmd: python -m src.explain
+    deps:
+      - reports/train.json
+      - data/processed/test.csv
+      - src/explain.py
+    params:
+      - explain
+    outs:
+      - reports/shap.json:
+          cache: false
+      - reports/figures/shap_global_positif.png:
+          cache: false
+      - reports/figures/shap_global_negatif.png:
+          cache: false
+      - reports/figures/shap_local_arabizi.png:
+          cache: false
+      - reports/figures/shap_local_arabe.png:
+          cache: false
+      - reports/figures/shap_local_arabizi.html:
+          cache: false
+      - reports/figures/shap_local_arabe.html:
+          cache: false
+
+  fairness:
+    cmd: python -m src.fairness
+    deps:
+      - reports/train.json
+      - data/processed/test.csv
+      - data/processed/myc_test.csv
+      - src/fairness.py
+    params:
+      - fairness
+    metrics:
+      - reports/fairness.json:
+          cache: false
+    outs:
+      - reports/figures/equite_ecriture.png:
+          cache: false

@@ -1,0 +1,32 @@
+{
+  "nom": "avis-darija",
+  "version": 1,
+  "donnees": "v1 (MDMD)",
+  "exporte_le": "2026-12-16T18:04:34+00:00",
+  "classes": [
+    "negatif",
+    "neutre",
+    "positif"
+  ],
+  "metriques": {
+    "mdmd_macro_f1": 0.689,
+    "mdmd_exactitude": 0.7136,
+    "mdmd_f1_negatif": 0.6376,
+    "mdmd_f1_neutre": 0.7609,
+    "mdmd_f1_positif": 0.6687,
+    "myc_exactitude": 0.5719,
+    "myc_macro_f1": 0.5616,
+    "myc_part_neutre": 0.6732
+  },
+  "reference": {
+    "confiance_moyenne_mdmd": 0.6748,
+    "confiance_moyenne_myc": 0.6426,
+    "mots_moyens_mdmd": 5.19,
+    "mots_moyens_myc": 12.04,
+    "part_par_classe_mdmd": {
+      "negatif": 0.2096,
+      "neutre": 0.6365,
+      "positif": 0.1539
+    }
+  }
+}

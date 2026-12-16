@@ -1,0 +1,11 @@
+# Service : une adresse stable devant les pods, avec repartition des requetes.
+# Acces depuis le PC :  kubectl port-forward service/avisdarija-api 8011:80
+apiVersion: v1
+kind: Service
+metadata:
+  name: avisdarija-api
+spec:
+  selector: {app: avisdarija-api}
+  ports:
+    - port: 80
+      targetPort: 8000

@@ -1,0 +1,29 @@
+data:
+  seed: 42
+  test_size: 0.2            # part de MDMD gardee pour le test
+  include_myc_traffic: false  # version 1 : false ; version 2 (apres derive) : true
+
+features:
+  ngram_min: 2              # n-grammes de caracteres, a l'interieur des mots
+  ngram_max: 5
+  min_df: 3                 # un n-gramme doit apparaitre dans au moins 3 avis
+  max_features: 100000
+
+automl:
+  time_budget: 120          # secondes laissees a FLAML
+  estimators: [lgbm, lrl1, lrl2]
+  metric: macro_f1
+
+ebm:
+  k_features: 300           # n-grammes les plus discriminants (chi2) donnes a l'EBM
+  max_rounds: 1000
+  outer_bags: 4
+
+explain:
+  n_examples: 150           # avis du test expliques par SHAP pour la vue globale
+
+fairness:
+  max_gap: 0.05             # ecart maximal de macro-F1 entre ecriture arabe et arabizi
+
+promotion:
+  min_macro_f1: 0.65        # seuil de qualite sur le test MDMD

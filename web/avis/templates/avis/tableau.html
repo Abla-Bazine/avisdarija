@@ -1,0 +1,25 @@
+{% extends "avis/base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h2>Satisfaction : {{ total }} avis analysés</h2>
+  <table>
+    {% for l in lignes %}
+    <tr><td class="{{ l.sentiment }}" style="width:90px"><strong>{{ l.sentiment }}</strong></td>
+        <td style="width:70px">{{ l.n }} ({{ l.part }} %)</td>
+        <td><div class="barre" style="width: {{ l.part }}%"></div></td></tr>
+    {% endfor %}
+  </table>
+  <p><small>Par écriture :
+    {% for e, n in par_ecriture.items %}{{ e }} {{ n }}{% if not forloop.last %} · {% endif %}{% endfor %}</small></p>
+</div>
+<div class="carte">
+  <h3>Derniers avis</h3>
+  <table>
+    <tr><th>Date</th><th>Avis</th><th>Sentiment</th><th>Modèle</th></tr>
+    {% for a in dernieres %}
+    <tr><td>{{ a.cree_le|date:"d/m H:i" }}</td><td dir="auto">{{ a.texte|truncatechars:50 }}</td>
+        <td class="{{ a.sentiment }}">{{ a.sentiment }} ({{ a.confiance|floatformat:2 }})</td><td>v{{ a.version_modele }}</td></tr>
+    {% empty %}<tr><td colspan="4">Aucun avis pour l'instant.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

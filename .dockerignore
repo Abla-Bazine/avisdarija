@@ -1,0 +1,11 @@
+# Le contexte de construction est la racine du projet : on n'envoie a Docker que le
+# strict necessaire (pas les donnees, ni node_modules, ni les .env).
+*
+!api/requirements.txt
+!api/app/**
+!api/model/model.joblib
+!api/model/meta.json
+!src/__init__.py
+!src/text_clean.py
+!src/modeles.py
+**/__pycache__
