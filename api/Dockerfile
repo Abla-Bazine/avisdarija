@@ -2,7 +2,10 @@
 #   docker build -f api/Dockerfile -t avisdarija-api:1 .
 # Ordre des instructions (TP 9) : les dependances changent rarement, le code et le modele
 # souvent ; on copie donc requirements.txt d'abord pour garder le cache de pip.
-FROM python:3.11-slim
+# python:3.12-slim : deja present sur le poste (pas de telechargement, place disque partagee).
+# Le modele est un pickle scikit-learn : ce sont les versions des bibliotheques (epinglees
+# dans requirements.txt) qui doivent correspondre, pas la version mineure de Python.
+FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MODEL_DIR=/app/model
 

@@ -8,6 +8,7 @@
 Promu : alias @production (l'ancienne passe en @precedente), modele exporte dans api/model/.
 Refuse : alias @challenger, la production ne change pas.
 Retour arriere : python -m src.promote --rollback  (remet @precedente en production).
+Export seul    : python -m src.promote --exporter [VERSION]  (pour construire une image Docker).
 """
 import argparse
 import json
@@ -104,14 +105,16 @@ def promouvoir(mlflow, client) -> dict:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--rollback", action="store_true", help="remet la version @precedente en production")
-    parser.add_argument("--exporter", action="store_true", help="re-exporte la version @production vers api/model/")
+    parser.add_argument("--exporter", nargs="?", const="production", metavar="VERSION",
+                        help="re-exporte une version vers api/model/ (defaut : @production)")
     args = parser.parse_args()
     mlflow = init_mlflow()
     client = MlflowClient()
     if args.rollback:
         retour_arriere(mlflow, client)
     elif args.exporter:
-        exporter(mlflow, client, version_alias(client, "production").version)
+        v = version_alias(client, "production").version if args.exporter == "production" else args.exporter
+        exporter(mlflow, client, str(v))
     else:
         promouvoir(mlflow, client)
 

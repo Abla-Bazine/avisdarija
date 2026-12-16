@@ -7,4 +7,5 @@ $env:VIRTUAL_ENV = $venv
 $env:PATH = "$venv\Scripts;$env:PATH"
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONUTF8 = '1'
+$env:MLFLOW_DISABLE_AGENT_HINT = '1'   # MLflow 3.16 affiche sinon une astuce a chaque commande
 Write-Host "Environnement actif : $venv"
