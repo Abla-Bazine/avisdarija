@@ -222,7 +222,8 @@ Le PC a 8 Go de RAM et peu de place disque. Les choix pour s'y adapter :
   sur des avis clients : c'est une dérive de domaine. La réponse prévue par le projet est un
   réentraînement sur des avis réels de l'entreprise, annotés. Le tableau de bord du site ne
   montre que les 65 avis bien classés : c'est une vitrine, pas une mesure.
-- **Licences des données non précisées** : on cite les sources et le dépôt reste privé.
+- **Licences des données non précisées** : on cite les sources, et le dépôt (public) ne contient
+  pas ces jeux de données : ils sont suivis par DVC, hors de Git.
 - **Limite de débit en mémoire** : elle n'est pas partagée entre les pods Kubernetes. En
   production, il faudrait la placer dans une passerelle ou dans Redis.
 

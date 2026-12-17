@@ -195,4 +195,6 @@ Le fichier `.tab` est produit par l'étape DVC `orange` (`src/orange_export.py`)
   19 991 commentaires YouTube positifs ou négatifs (18 769 après dédoublonnage), coupés en deux
   moitiés : le trafic simulé (9 384) et le test externe (9 385).
 
-Les licences de ces deux jeux ne sont pas précisées : on les cite, et le dépôt GitHub reste **privé**.
+Les licences de ces deux jeux ne sont pas précisées : on les cite, et le dépôt ne contient **pas
+ces jeux de données** : ils sont suivis par DVC (seuls les fichiers `.dvc` sont dans Git) et se
+téléchargent depuis les liens ci-dessus.
