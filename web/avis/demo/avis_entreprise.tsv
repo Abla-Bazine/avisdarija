@@ -1,0 +1,85 @@
+sentiment	texte
+positif	chokran bzaf 3la lkhdma dyalkom, lcommande wslat f lw9t
+positif	lmontoj zwin bzaf o ljawda mzyana, tbarkellah 3likom
+positif	service client dyalkom wa3er, jawbouni f d9i9a
+positif	bravo 3likom, livraison sri3a o lmontoj kif f tswira
+positif	3jbni bzaf l'application dyalkom, sahla o zwina
+positif	tbarkellah 3la l'équipe, khdma n9ia o professionnelle
+positif	mzyan bzaf, ghadi nzid ncommandi mnkom inchallah
+positif	ahsan boutique tlbt mnha, chokran 3la lmo3amala
+positif	lprix mzyan o ljawda zwina, kanns7 bikom
+positif	merci bzaf, rddo liya flousi bla mochkil
+positif	lcolis wsel mghlf mzyan o lmontoj top
+positif	lkhdma dyalkom top, allah ikhlikom
+positif	ana radi bzaf 3la lcommande, chokran
+positif	l'accueil zwin o service mzyan bzaf
+positif	شكرا بزاف على الخدمة ديالكم، الطلبية وصلات فالوقت
+positif	المنتوج زوين بزاف والجودة مزيانة، تبارك الله عليكم
+positif	خدمة الزبناء ديالكم ممتازة، جاوبوني فدقيقة
+positif	برافو عليكم، التوصيل سريع والمنتوج بحال التصويرة
+positif	عجبني بزاف التطبيق ديالكم، ساهل وزوين
+positif	تبارك الله على الفريق، خدمة نقية ومحترمة
+positif	مزيان بزاف، غادي نزيد نطلب منكم إن شاء الله
+positif	احسن متجر طلبت منو، شكرا على المعاملة
+positif	الثمن مزيان والجودة زوينة، كننصح بيكم
+positif	شكرا بزاف، رجعو ليا فلوسي بلا مشكل
+positif	الكولي وصل مغلف مزيان والمنتوج روعة
+positif	الخدمة ديالكم ممتازة، الله يخليكم
+positif	أنا راضي بزاف على الطلبية، شكرا ليكم
+positif	الاستقبال زوين والخدمة مزيانة بزاف
+negatif	lcommande t2akhrat bzaf o ta wa7d ma jawbni, khayb
+negatif	service client khayb bzaf, ma kayjawbouch
+negatif	lmontoj wsel mkasser o ma bghawch ybddlouh, ma3jbnich
+negatif	l'application khayba, katbloka f kol merra
+negatif	ljawda 3ayana bzaf, lmontoj ma kaystahelch had taman
+negatif	khdma khayba, ma 3awdch ncommandi mnkom
+negatif	tlbt mn simana o mazal ma wslatnich lcommande, 3iyitouna
+negatif	lprix ghali bzaf o ljawda khayba
+negatif	ma3jbatnich lmo3amala dyalkom, ma kat7trmouch lklyan
+negatif	lmontoj machi bhal tswira, ghachachin
+negatif	sifto liya montoj ghalat o ma bghawch ybddlouh, khayb bzaf
+negatif	livraison khayba, lcolis wsel m7lol
+negatif	3iyit kan3ayet l service client o walou, khdma 3ayana
+negatif	ana machi radi 3la had lcommande, khayba bzaf
+negatif	الطلبية تعطلات بزاف وحتى واحد ما جاوبني، خايب
+negatif	خدمة الزبناء خايبة بزاف، ما كيجاوبوش
+negatif	المنتوج وصل مهرس وما بغاوش يبدلوه، ما عجبنيش
+negatif	التطبيق خايب، كيبلوكا فكل مرة
+negatif	الجودة عيانة بزاف، المنتوج ما كيستاهلش هاد الثمن
+negatif	خدمة خايبة، ما عمرني نعاود نطلب منكم
+negatif	طلبت من سيمانة ومازال ما وصلاتنيش الطلبية، عييتونا
+negatif	الثمن غالي بزاف والجودة خايبة
+negatif	ما عجباتنيش المعاملة ديالكم، ما كتحترموش الزبون
+negatif	المنتوج ماشي بحال التصويرة، غشاشين
+negatif	صيفطو ليا منتوج غالط وما بغاوش يبدلوه، خايب بزاف
+negatif	التوصيل خايب، الكولي وصل محلول
+negatif	عييت وانا كنعيط لخدمة الزبناء والو، خدمة عيانة
+negatif	أنا ماشي راضي على هاد الطلبية، خايبة بزاف
+neutre	wach kayn livraison l Tanger?
+neutre	ch7al taman dyal had lmodel?
+neutre	fo9ach kat7ellou lmagasin nhar l7ed?
+neutre	wach kayn lkhlas b lcarte?
+neutre	wach had lmontoj kayn b loun lkhor?
+neutre	ch7al kat9ad livraison l Agadir?
+neutre	wach kayna chi promotion had chhar?
+neutre	kifach n9der nbddel lmontoj?
+neutre	fin kayn lmagasin dyalkom f Casa?
+neutre	wach khass ncree compte bach ncommandi?
+neutre	tlbt lyoum, imta ghadi twsel lcommande?
+neutre	wach kayn numéro dyal service client?
+neutre	wach kayn had lmontoj f stock?
+neutre	ch7al dyal l2iyam dyal garantie?
+neutre	واش كاين التوصيل لطنجة؟
+neutre	شحال الثمن ديال هاد الموديل؟
+neutre	فوقاش كتحلو المحل نهار الأحد؟
+neutre	واش كاين الخلاص بالكارط؟
+neutre	واش هاد المنتوج كاين بلون آخر؟
+neutre	شحال كياخد التوصيل لأكادير؟
+neutre	واش كاين شي تخفيض هاد الشهر؟
+neutre	كيفاش نقدر نبدل المنتوج؟
+neutre	فين كاين المحل ديالكم فكازا؟
+neutre	واش خاصني نصاوب حساب باش نطلب؟
+neutre	طلبت اليوم، إمتى غادي توصل الطلبية؟
+neutre	واش كاين رقم ديال خدمة الزبناء؟
+neutre	واش هاد المنتوج كاين فالستوك؟
+neutre	شحال ديال الأيام ديال الضمانة؟

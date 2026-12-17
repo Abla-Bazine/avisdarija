@@ -139,9 +139,16 @@ une clé et 401 sans clé. L'image ne contient aucune clé : elles arrivent par 
 local et par un Secret dans Kubernetes. Les images `:1` et `:2` ne diffèrent que par leur
 dernière couche (le modèle), donc la seconde se construit en quelques secondes.
 
-**Kubernetes (kind).** Les manifestes (2 réplicas, mise à jour progressive sans coupure,
-sondes `/health`, Secret, limites de ressources) et le script `k8s/deployer.ps1` sont prêts.
-Le cluster n'a pas pu tourner sur ce PC : voir la section 7.
+**Kubernetes (kind).** Le script `k8s/deployer.ps1` construit les images `:1` et `:2`, crée
+un cluster kind à un nœud, y charge les images, crée le Secret des clés à partir de `api/.env`,
+déploie la v1 (2 réplicas, sondes `/health`, limites de ressources), puis la met à jour vers la
+v2. Dans le cluster, l'API répond avec le modèle v2 (« positif » pour « wa3er bzaf had
+lmontoj ») et renvoie 401 sans clé.
+
+Mise à jour sans coupure, mesurée : un pod du cluster interroge le Service toutes les 50 ms
+pendant trois changements de version (v1 → v2, retour arrière vers v1, retour à v2).
+Résultat : **2 074 requêtes, 0 échec** (473 servies par la v1, 1 601 par la v2). Le premier
+essai, sans pause `preStop`, donnait 23 échecs sur 1 329 (voir la section 6).
 
 ## 5. La boucle de dérive, exécutée de bout en bout
 
@@ -177,6 +184,8 @@ boucle en entier, et pas chaque outil isolément.
 | Les statistiques Node-RED s'affichaient à chaque avis | Le compteur était la taille de la fenêtre, bloquée à 50 | compteur d'avis vus |
 | FLAML puis MLflow refusaient d'enregistrer le modèle | Format de sauvegarde « skops » par défaut dans MLflow 3.16 | journalisation FLAML coupée, format pickle explicite |
 | La règle de dérive ne se déclenchait jamais | La part de neutre et la confiance de MYC étaient proches de celles de MDMD : seule la longueur différait vraiment | une seule raison suffit à déclencher l'alerte |
+| Dans Kubernetes, les pods restaient en `CreateContainerConfigError` | Le Dockerfile déclarait l'utilisateur par son nom (`USER api`) ; avec `runAsNonRoot`, Kubernetes ne peut pas vérifier qu'un nom n'est pas root. Docker seul ne le voyait pas. | `USER 10001` (uid numérique) |
+| 23 requêtes perdues sur 1 329 pendant les mises à jour | Un pod arrêté fermait ses connexions avant que le Service ne cesse de lui envoyer du trafic | pause `preStop` de 5 s : 0 échec sur 2 074 |
 
 ## 7. Contraintes du poste et choix qui en découlent
 
@@ -192,10 +201,9 @@ Le PC a 8 Go de RAM et peu de place disque. Les choix pour s'y adapter :
   la création du cluster kind ajoute un nœud Kubernetes complet : le fichier d'échange monte
   à 14,3 Go et C: tombe à 2,27 Go. Le déploiement a été arrêté et le cluster supprimé, avant
   que Windows ne manque de place. Tout revient dès que Docker est arrêté.
-  Pour faire tourner kind sur ce poste, il faudrait au choix : baisser la mémoire de la
-  machine virtuelle (`memory=3GB` dans `.wslconfig`), purger les 37 Go d'images Docker des
-  anciens projets, ou exécuter le script sur une machine plus grande. Le script
-  `k8s/deployer.ps1` vérifie la place disque à chaque étape et s'arrête sous 2 Go.
+  Le déploiement Kubernetes a donc été fait sur un second PC (16 Go de RAM, 165 Go libres),
+  où le cluster kind tourne sans difficulté (section 4). Le script `k8s/deployer.ps1` vérifie
+  quand même la place disque à chaque étape et s'arrête sous 2 Go.
 
 ## 8. Limites
 
@@ -203,9 +211,17 @@ Le PC a 8 Go de RAM et peu de place disque. Les choix pour s'y adapter :
 - **Le trafic simulé a servi à l'entraînement de la v2**. C'est pourquoi tous les scores de la
   v2 sont mesurés sur la moitié B de MYC, jamais vue. Mais après la v2, le trafic rejoué par
   Node-RED n'est plus nouveau pour le modèle.
-- **Mots ambigus** : « wa3er » veut dire « génial », mais l'avis « wa3er had lmontoj, nchri
-  mra khra » est classé négatif, à cause du mot « khra » (« autre » ici, mais aussi un mot
-  grossier). Les n-grammes de caractères ne voient pas le contexte.
+- **Avis clients de l'entreprise** : on a rédigé 84 avis de clients d'une boutique en ligne
+  (commandes, livraison, application, service client), moitié en écriture arabe, moitié en
+  arabizi, un tiers par sentiment (`web/avis/demo/avis_entreprise.tsv`). Le modèle v2 en classe
+  correctement 65 (77 %) : 27 neutres sur 28, 22 positifs sur 28, mais seulement 16 négatifs
+  sur 28. Il classe souvent « neutre » un avis négatif qui décrit un fait sans mot d'émotion
+  fort, par exemple « livraison khayba, lcolis wsel m7lol » (« mauvaise livraison, le colis est
+  arrivé ouvert »). Trois erreurs vont d'un pôle à l'autre (deux positifs classés négatifs,
+  un négatif classé positif). Le modèle a appris sur des commentaires Facebook et YouTube, pas
+  sur des avis clients : c'est une dérive de domaine. La réponse prévue par le projet est un
+  réentraînement sur des avis réels de l'entreprise, annotés. Le tableau de bord du site ne
+  montre que les 65 avis bien classés : c'est une vitrine, pas une mesure.
 - **Licences des données non précisées** : on cite les sources et le dépôt reste privé.
 - **Limite de débit en mémoire** : elle n'est pas partagée entre les pods Kubernetes. En
   production, il faudrait la placer dans une passerelle ou dans Redis.

@@ -26,7 +26,9 @@ COPY api/model ./model
 # Utilisateur sans privileges (TP 10) ; aucun secret dans l'image : API_KEYS vient
 # de l'environnement (--env-file en local, Secret Kubernetes en production).
 RUN useradd --create-home --uid 10001 api && chown -R api /app
-USER api
+# uid numerique, pas le nom : avec runAsNonRoot, Kubernetes refuse un nom d'utilisateur
+# (il ne peut pas verifier que ce n'est pas root) -> CreateContainerConfigError.
+USER 10001
 
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"

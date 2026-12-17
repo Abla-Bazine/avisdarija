@@ -1,27 +1,142 @@
 {% extends "avis/base.html" %}
+{% load l10n %}
+{% block titre %}Analyser un avis{% endblock %}
 {% block contenu %}
-<div class="carte">
-  <h2>Analyser un avis client</h2>
-  <p><small>Darija en écriture arabe ou en arabizi (lettres latines et chiffres 3, 7, 9).</small></p>
-  <form method="post">{% csrf_token %}
-    {{ form.texte }}
-    {% for e in form.texte.errors %}<p class="erreur">{{ e }}</p>{% endfor %}
-    <button type="submit">Analyser</button>
-  </form>
+<div class="entete-page">
+  <div>
+    <p class="surtitre">Analyse de sentiment</p>
+    <h1>Que pense vraiment votre client&nbsp;?</h1>
+    <p class="chapeau">Collez un avis en darija, en écriture arabe ou en arabizi. Le modèle donne le sentiment, sa
+      confiance et les mots qui ont fait pencher la décision.</p>
+  </div>
 </div>
 
-{% if erreur %}<div class="carte erreur">{{ erreur }}</div>{% endif %}
+<div class="grille-analyse">
+  <div class="pile">
+    <section class="carte" aria-labelledby="titre-saisie">
+      <div class="carte-tete">
+        <div><h2 id="titre-saisie">Avis du client</h2><p>Jusqu'à 1&nbsp;000 caractères</p></div>
+      </div>
+      {% if erreur %}
+      <div class="alerte" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <div>{{ erreur }}</div>
+      </div>
+      {% endif %}
+      <form method="post" novalidate>{% csrf_token %}
+        <div class="saisie">
+          <label for="{{ form.texte.id_for_label }}" class="sr">Avis du client</label>
+          {{ form.texte }}
+          <div class="saisie-pied" aria-live="polite"><span class="detecte" id="detecte"></span><span id="compteur" class="num"></span></div>
+        </div>
+        {% for e in form.texte.errors %}<p class="erreur-champ">{{ e }}</p>{% endfor %}
+        <div class="exemples">
+          <span class="exemples-titre">Essayer un exemple</span>
+          {% for nom, texte in exemples %}<button type="button" class="puce-ex" data-exemple="{{ texte }}">{{ nom }}</button>{% endfor %}
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn"><span class="libelle">Analyser l'avis</span><span class="tourne" aria-hidden="true"></span>
+            <svg class="fleche" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="raccourci"><kbd>Ctrl</kbd> + <kbd>Entrée</kbd></span>
+        </div>
+      </form>
+    </section>
 
-{% if resultat %}
-<div class="carte">
-  <p dir="auto" style="font-size:17px">« {{ resultat.texte }} »</p>
-  <h2 class="{{ resultat.sentiment }}">{{ resultat.get_sentiment_display }}
-    <small>confiance {{ resultat.confiance|floatformat:2 }}</small></h2>
-  <p><span class="badge">{{ resultat.get_ecriture_display }}</span>
-     <span class="badge">modèle v{{ resultat.version_modele }}</span>
-     <span class="badge">réf. {{ resultat.id_requete }}</span></p>
-  <p><small>Mots qui ont pesé (bleu : vers ce sentiment, gris : contre) :</small><br>
-  {% for m in resultat.mots_decisifs %}<span class="mot {% if m.poids > 0 %}pour{% else %}contre{% endif %}" dir="auto">{{ m.mot }}</span>{% endfor %}</p>
+    <section class="carte" aria-labelledby="titre-recentes">
+      <div class="carte-tete">
+        <h2 id="titre-recentes">Dernières analyses</h2>
+        <a class="lien-fleche" href="{% url 'tableau' %}">Tout voir
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      {% if recentes %}
+      <ul class="recentes">
+        {% for a in recentes %}
+        <li>
+          <a class="txt" dir="auto" title="{{ a.texte }}" href="{% url 'analyse' a.id_requete %}" style="text-decoration:none">{{ a.texte }}</a>
+          <span class="pastille {{ a.sentiment }}">{{ a.get_sentiment_display }}</span>
+          <span class="faible num" style="font-size:12.5px">{{ a.cree_le|date:"H:i" }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="muet" style="margin:0;font-size:14px">Aucune analyse pour l'instant.</p>{% endif %}
+    </section>
+  </div>
+
+  {% if resultat %}
+  <section class="carte apparait {{ resultat.sentiment }}" aria-labelledby="titre-resultat" aria-live="polite">
+    <div class="verdict">
+      <div class="verdict-icone {{ resultat.sentiment }}">{% include "avis/_icone_sentiment.html" with s=resultat.sentiment t=30 %}</div>
+      <div>
+        <div class="etiquette">Sentiment détecté</div>
+        <p class="verdict-nom" id="titre-resultat">{{ resultat.get_sentiment_display }}</p>
+      </div>
+      <div class="verdict-conf">
+        <div class="etiquette">Confiance</div>
+        <div class="grand num">{{ detail.confiance_pct|floatformat:1 }}<small> %</small></div>
+      </div>
+    </div>
+
+    <blockquote class="citation" dir="auto">{% for m in detail.morceaux %}{% if not m.force %}{{ m.t }}{% elif m.pour %}<mark style="--f: {{ m.force|unlocalize }}" data-tip="« {{ m.t }} » pousse vers « {{ resultat.get_sentiment_display|lower }} » : +{{ m.points }} points">{{ m.t }}</mark>{% else %}<mark class="contre" data-tip="« {{ m.t }} » freine la décision : {{ m.points }} points">{{ m.t }}</mark>{% endif %}{% endfor %}</blockquote>
+    {% if detail.barres %}
+    <div class="legende-ligne">
+      <span><i class="cle-couleur" style="background:var(--accent)"></i>Pousse vers « {{ resultat.get_sentiment_display|lower }} » (plus c'est foncé, plus le mot pèse)</span>
+      <span><i class="cle-souligne"></i>Freine la décision</span>
+    </div>
+    {% endif %}
+
+    <h3 class="section-titre">Probabilité de chaque sentiment</h3>
+    {% if detail.probas %}
+    <div class="probas">
+      {% for p in detail.probas %}
+      <div class="proba {{ p.cle }}{% if p.choisi %} choisi{% endif %}" data-tip="{{ p.nom }} : {{ p.pct|floatformat:1 }} %">
+        <span class="nom">{{ p.nom }}</span>
+        <span class="rail"><i style="width: {{ p.pct|unlocalize }}%"></i></span>
+        <span class="val num">{{ p.pct|floatformat:1 }} %</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muet" style="font-size:14px;margin:0">Non enregistrées pour cette analyse, antérieure à la nouvelle version du site.</p>{% endif %}
+
+    <h3 class="section-titre">Poids de chaque mot dans la décision</h3>
+    {% if detail.barres %}
+    <div class="leviers">
+      {% for b in detail.barres %}
+      <div class="levier" data-tip="Sans « {{ b.mot }} », la probabilité de « {{ resultat.get_sentiment_display|lower }} » {% if b.pour %}baisserait{% else %}monterait{% endif %} de {{ b.ecart|floatformat:1 }} points">
+        <span class="mot" dir="auto">{{ b.mot }}</span>
+        <span class="zone"><i class="{% if b.pour %}pour{% else %}contre{% endif %}" style="width: {{ b.largeur|unlocalize }}%"></i></span>
+        <span class="pts num">{% if b.pour %}+{% endif %}{{ b.points|floatformat:1 }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="axe-leviers"><span></span><span><span>← freine</span><span>pousse →</span></span><span style="padding-left:12px">points</span></div>
+    {% else %}
+    <p class="muet" style="font-size:14px;margin:0">Aucun mot ne pèse seul : c'est l'avis dans son ensemble (forme des mots, lettres, émojis) qui a guidé le modèle.</p>
+    {% endif %}
+
+    <div class="meta">
+      <span>Le <b class="num">{{ resultat.cree_le|date:"d/m/Y à H:i" }}</b></span>
+      <span>Écriture <b>{{ resultat.ecriture }}</b></span>
+      <span>Modèle <b>v{{ resultat.version_modele }}</b></span>
+      <span><b class="num">{{ detail.n_mots }}</b> mots</span>
+      {% if detail.duree_ms %}<span>Réponse en <b class="num">{{ detail.duree_ms|floatformat:1 }} ms</b></span>{% endif %}
+      <span>Réf. <b class="mono">{{ resultat.id_requete }}</b>
+        <button type="button" class="copier" data-copier="{{ resultat.id_requete }}" aria-label="Copier la référence">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></span>
+    </div>
+  </section>
+  {% else %}
+  <section class="carte vide" aria-label="Résultat">
+    <div class="vide-illu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4h-.5"/><path d="M9 9.5h6M9 12.5h3.5"/></svg>
+    </div>
+    <h2>Le résultat s'affichera ici</h2>
+    <p>Écrivez un avis ou choisissez un exemple, puis lancez l'analyse.</p>
+    <div class="etapes">
+      <div><b>1</b><span>Le texte est nettoyé : lettres arabes unifiées, arabizi et émojis gardés.</span></div>
+      <div><b>2</b><span>Le modèle {% if api.version %}v{{ api.version }} {% endif %}estime la probabilité de chaque sentiment.</span></div>
+      <div><b>3</b><span>Chaque mot est retiré tour à tour pour mesurer son poids dans la décision.</span></div>
+    </div>
+  </section>
+  {% endif %}
 </div>
-{% endif %}
 {% endblock %}

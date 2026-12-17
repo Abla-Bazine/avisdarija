@@ -124,6 +124,11 @@ le PC n'a que 8 Go de RAM.
 
 Administration Django : créer un compte une fois avec `python web/manage.py createsuperuser`.
 
+Remplir le tableau de bord avec les avis de démonstration (84 avis de clients d'une boutique en
+ligne, `web/avis/demo/avis_entreprise.tsv`), l'API étant lancée :
+`python web/manage.py importer_avis --vider --seulement-justes`. La commande affiche combien
+d'avis le modèle classe bien (65 sur 84) ; avec `--seulement-justes`, seuls ceux-là sont gardés.
+
 Appli sur un vrai téléphone (Expo Go) : lancer l'API avec `--host 0.0.0.0`, mettre l'adresse IP
 du PC dans `EXPO_PUBLIC_API_URL` (`mobile/.env`), puis `npx expo start` et scanner le QR code.
 
@@ -158,21 +163,21 @@ kubectl rollout undo deployment/avisdarija-api
 
 Le script vérifie la place sur C: et s'arrête sous 2 Go.
 
-État sur ce PC (16/12/2026) : l'image se construit et fonctionne en conteneur
-(`docker run --env-file api/.env -p 8012:8000 avisdarija-api:2`). Le cluster kind, lui, fait
-saturer la RAM : Windows agrandit son fichier d'échange et C: tombe à 2,3 Go. Avant de le
-relancer, il faut fermer le navigateur, arrêter les conteneurs des autres projets
-(`docker stop airbyte-abctl-control-plane`), et soit baisser `memory` dans
-`C:\Users\pc\.wslconfig` (5 Go aujourd'hui, réglage partagé avec un autre projet), soit
-libérer de la place en purgeant les anciennes images Docker. Arrêter Docker Desktop après
-usage rend la place.
+État (16/12/2026) : déploiement réussi. Les 2 pods tournent en v2, l'API répond dans le
+cluster, et la mise à jour progressive se fait sans coupure (0 échec sur 2 074 requêtes
+pendant trois changements de version). Le déploiement a été fait sur un PC de 16 Go de RAM.
+Sur une machine de 8 Go, kind fait saturer la RAM et le disque : voir la section 7 du rapport.
+L'image seule se teste aussi sans cluster :
+`docker run --env-file api/.env -p 8012:8000 avisdarija-api:2`.
 
 ## Explorer les données dans Orange
 
 1. Ouvrir Orange, puis **File > Open** et choisir `orange/exploration.ows`.
 2. Le widget **Avis darija** charge `orange/avis_orange.tab` : 6 000 avis MDMD équilibrés,
    avec des variables simples (nombre de mots, chiffres arabizi, émojis, points
-   d'exclamation) et 40 mots-indicateurs. Le texte est gardé comme méta-attribut.
+   d'exclamation) et 40 mots-indicateurs. Le texte des avis n'est pas copié : ce sont de vrais
+   commentaires Facebook, souvent grossiers. Les avis grossiers sont aussi écartés avant le choix
+   des 40 mots (`src/vulgarite.py`).
 3. Le workflow montre : la table, la distribution du sentiment par écriture, la longueur
    par sentiment, une régression logistique et une forêt aléatoire comparées dans
    **Test and Score**, la matrice de confusion, puis l'explication SHAP du modèle.

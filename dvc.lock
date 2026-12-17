@@ -207,10 +207,14 @@ stages:
       size: 5054481
     - path: src/orange_export.py
       hash: md5
-      md5: 2a09d8abf4992c6dd8bea3f7dea1d0df
-      size: 2530
+      md5: 8cfac25c625e3e86ee6b1479c17a80cd
+      size: 2954
+    - path: src/vulgarite.py
+      hash: md5
+      md5: 6a9579d0f66631bc605d32b7c2ec74ce
+      size: 6825
     outs:
     - path: orange/avis_orange.tab
       hash: md5
-      md5: 96a8c40066f0da9b380f016562aab217
-      size: 878884
+      md5: db45f0a919fc8377dfe41480d0f8a157
+      size: 641562

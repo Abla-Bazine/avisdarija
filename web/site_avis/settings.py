@@ -38,6 +38,7 @@ TEMPLATES = [{
         "django.template.context_processors.request",
         "django.contrib.auth.context_processors.auth",
         "django.contrib.messages.context_processors.messages",
+        "avis.context_processors.etat_api",
     ]},
 }]
 WSGI_APPLICATION = "site_avis.wsgi.application"

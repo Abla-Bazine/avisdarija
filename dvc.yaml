@@ -19,6 +19,7 @@ stages:
     deps:
       - data/processed/train.csv
       - src/orange_export.py
+      - src/vulgarite.py
     outs:
       - orange/avis_orange.tab:
           cache: false

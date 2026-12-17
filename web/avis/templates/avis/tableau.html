@@ -1,25 +1,188 @@
 {% extends "avis/base.html" %}
+{% load l10n %}
+{% block titre %}Tableau de bord{% endblock %}
 {% block contenu %}
-<div class="carte">
-  <h2>Satisfaction : {{ total }} avis analysés</h2>
-  <table>
-    {% for l in lignes %}
-    <tr><td class="{{ l.sentiment }}" style="width:90px"><strong>{{ l.sentiment }}</strong></td>
-        <td style="width:70px">{{ l.n }} ({{ l.part }} %)</td>
-        <td><div class="barre" style="width: {{ l.part }}%"></div></td></tr>
-    {% endfor %}
-  </table>
-  <p><small>Par écriture :
-    {% for e, n in par_ecriture.items %}{{ e }} {{ n }}{% if not forloop.last %} · {% endif %}{% endfor %}</small></p>
+<div class="entete-page">
+  <div>
+    <p class="surtitre">Tableau de bord</p>
+    <h1>Satisfaction des clients</h1>
+    <p class="chapeau">Tous les avis analysés sur le site, par sentiment, écriture et version du modèle.</p>
+  </div>
+  <form class="filtres" method="get" role="search" aria-label="Filtrer les avis">
+    {% if filtres.sentiment %}<input type="hidden" name="sentiment" value="{{ filtres.sentiment }}">{% endif %}
+    <label class="recherche"><span class="sr">Rechercher</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="champ" type="search" name="q" value="{{ filtres.q }}" placeholder="Mot, phrase ou référence">
+    </label>
+    <label><span class="sr">Écriture</span>
+      <select class="champ" name="ecriture" onchange="this.form.submit()">
+        <option value="">Toutes les écritures</option>
+        <option value="arabe" {% if filtres.ecriture == "arabe" %}selected{% endif %}>Écriture arabe</option>
+        <option value="arabizi" {% if filtres.ecriture == "arabizi" %}selected{% endif %}>Arabizi</option>
+      </select>
+    </label>
+    <label><span class="sr">Modèle</span>
+      <select class="champ" name="version" onchange="this.form.submit()">
+        <option value="">Tous les modèles</option>
+        {% for v in versions %}<option value="{{ v }}" {% if filtres.version == v|stringformat:"s" %}selected{% endif %}>Modèle v{{ v }}</option>{% endfor %}
+      </select>
+    </label>
+    {% if filtre_actif %}<a class="btn-leger" href="{% url 'tableau' %}">Effacer les filtres</a>{% endif %}
+  </form>
 </div>
-<div class="carte">
-  <h3>Derniers avis</h3>
-  <table>
-    <tr><th>Date</th><th>Avis</th><th>Sentiment</th><th>Modèle</th></tr>
-    {% for a in dernieres %}
-    <tr><td>{{ a.cree_le|date:"d/m H:i" }}</td><td dir="auto">{{ a.texte|truncatechars:50 }}</td>
-        <td class="{{ a.sentiment }}">{{ a.sentiment }} ({{ a.confiance|floatformat:2 }})</td><td>v{{ a.version_modele }}</td></tr>
-    {% empty %}<tr><td colspan="4">Aucun avis pour l'instant.</td></tr>{% endfor %}
-  </table>
+
+<div class="kpis">
+  <div class="carte kpi">
+    <div class="etiquette">Avis analysés</div>
+    <div class="valeur num">{{ kpi.total }}</div>
+    <div class="sous">dont {{ kpi.aujourdhui }} aujourd'hui</div>
+  </div>
+  <div class="carte kpi">
+    <div class="etiquette">Satisfaction nette</div>
+    <div class="valeur num">{% if kpi.net > 0 %}+{% endif %}{{ kpi.net|floatformat:1 }}<small> pts</small></div>
+    <div class="sous">part positive moins part négative</div>
+  </div>
+  <div class="carte kpi">
+    <div class="etiquette">Confiance moyenne</div>
+    <div class="valeur num">{{ kpi.confiance|floatformat:1 }}<small> %</small></div>
+    <div class="sous">probabilité du sentiment choisi</div>
+  </div>
+  <div class="carte kpi">
+    <div class="etiquette">Avis en arabizi</div>
+    <div class="valeur num">{{ kpi.arabizi|floatformat:1 }}<small> %</small></div>
+    <div class="sous">le reste en écriture arabe</div>
+  </div>
 </div>
+
+<div class="grille-3-1">
+  <section class="carte" aria-labelledby="t-activite">
+    <div class="carte-tete">
+      <div><h2 id="t-activite">Activité des 14 derniers jours</h2><p>Avis analysés par jour, par sentiment</p></div>
+    </div>
+    {% localize off %}
+    <div class="colonnes" role="img" aria-label="Histogramme empilé des avis par jour ; les chiffres sont dans le tableau sous le graphique">
+      {% for j in activite %}
+      <div class="colonne" data-tip="{{ j.jour|date:'l j F' }}&#10;{{ j.n }} avis{% for s in j.segments %}&#10;{{ s.nom }} : {{ s.n }}{% endfor %}">
+        {% if j.n %}
+        <div class="pile-col" style="height: {{ j.hauteur }}%">{% for s in j.segments %}<span class="c-{{ s.cle }}" style="flex: {{ s.n }}"></span>{% endfor %}</div>
+        <span class="total" style="bottom: calc({{ j.hauteur }}% + 5px)">{{ j.n }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endlocalize %}
+    <div class="jours" aria-hidden="true">{% for j in activite %}<span {% if forloop.last %}class="auj"{% endif %}>{% if forloop.last %}Auj.{% else %}{{ j.jour|date:"d/m" }}{% endif %}</span>{% endfor %}</div>
+    <div class="legende">
+      <span><i class="cle-couleur c-positif"></i>Positif</span>
+      <span><i class="cle-couleur c-neutre"></i>Neutre</span>
+      <span><i class="cle-couleur c-negatif"></i>Négatif</span>
+    </div>
+    <details class="donnees-brutes">
+      <summary>Voir les données</summary>
+      <table class="donnees">
+        <thead><tr><th>Jour</th><th class="droite-txt">Positif</th><th class="droite-txt">Neutre</th><th class="droite-txt">Négatif</th><th class="droite-txt">Total</th></tr></thead>
+        <tbody>{% for j in activite %}{% if j.n %}<tr><td>{{ j.jour|date:"l j F" }}</td>
+          <td class="droite-txt num">{% for s in j.segments %}{% if s.cle == "positif" %}{{ s.n }}{% endif %}{% endfor %}</td>
+          <td class="droite-txt num">{% for s in j.segments %}{% if s.cle == "neutre" %}{{ s.n }}{% endif %}{% endfor %}</td>
+          <td class="droite-txt num">{% for s in j.segments %}{% if s.cle == "negatif" %}{{ s.n }}{% endif %}{% endfor %}</td>
+          <td class="droite-txt num"><b>{{ j.n }}</b></td></tr>{% endif %}{% endfor %}</tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="carte" aria-labelledby="t-repartition">
+    <div class="carte-tete"><div><h2 id="t-repartition">Répartition</h2><p>{{ global.total }} avis</p></div></div>
+    {% if global.total %}
+    {% localize off %}
+    <div class="empile epais" role="img" aria-label="Répartition des sentiments{% for p in global.parts %}, {{ p.nom }} {{ p.pct|localize }} %{% endfor %}">
+      {% for p in global.parts reversed %}{% if p.n %}<span class="c-{{ p.cle }}" style="width: {{ p.pct }}%" data-tip="{{ p.nom }} : {{ p.n }} avis ({{ p.pct|localize }} %)">{% if p.pct >= 14 %}{{ p.pct|floatformat:0 }} %{% endif %}</span>{% endif %}{% endfor %}
+    </div>
+    {% endlocalize %}
+    {% else %}<div class="empile epais vide-barre"></div>{% endif %}
+    <div class="legende" style="flex-direction:column;gap:10px">
+      {% for p in global.parts reversed %}
+      <span style="justify-content:space-between;width:100%"><span><i class="cle-couleur c-{{ p.cle }}"></i>{{ p.nom }}</span><span class="num"><b>{{ p.n }}</b> · {{ p.pct|floatformat:1 }} %</span></span>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<div class="grille-2" style="margin-top:18px">
+  <section class="carte" aria-labelledby="t-groupes">
+    <div class="carte-tete"><div><h2 id="t-groupes">Sentiment par écriture et par modèle</h2><p>Part de chaque sentiment dans le groupe</p></div></div>
+    <div class="groupes">
+      {% for g in groupes %}
+      {% if forloop.counter == 3 %}<div class="separateur"></div>{% endif %}
+      <div>
+        <div class="groupe-tete"><span>{{ g.nom }}</span><span class="num">{{ g.total }} avis</span></div>
+        {% if g.total %}
+        {% localize off %}
+        <div class="empile" role="img" aria-label="{{ g.nom }}{% for p in g.parts %}, {{ p.nom }} {{ p.pct|localize }} %{% endfor %}">
+          {% for p in g.parts reversed %}{% if p.n %}<span class="c-{{ p.cle }}" style="width: {{ p.pct }}%" data-tip="{{ g.nom }}&#10;{{ p.nom }} : {{ p.n }} avis ({{ p.pct|localize }} %)"></span>{% endif %}{% endfor %}
+        </div>
+        {% endlocalize %}
+        {% else %}<div class="empile vide-barre" title="Aucun avis"></div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="legende">
+      <span><i class="cle-couleur c-positif"></i>Positif</span>
+      <span><i class="cle-couleur c-neutre"></i>Neutre</span>
+      <span><i class="cle-couleur c-negatif"></i>Négatif</span>
+    </div>
+  </section>
+
+  <section class="carte" aria-labelledby="t-mots">
+    <div class="carte-tete"><div><h2 id="t-mots">Mots qui font pencher la décision</h2><p>Mots le plus souvent décisifs, avec le nombre d'avis où ils ont compté</p></div></div>
+    <div class="nuage-bloc positif">
+      <h3><span class="pastille positif">Positif</span></h3>
+      <div class="nuage">{% for m in mots_cles.positif %}<span dir="auto">{{ m.mot }} <small class="num">{{ m.n }}</small></span>{% empty %}<span class="muet" style="background:none;padding:0">Pas encore d'avis positif.</span>{% endfor %}</div>
+    </div>
+    <div class="nuage-bloc negatif">
+      <h3><span class="pastille negatif">Négatif</span></h3>
+      <div class="nuage">{% for m in mots_cles.negatif %}<span dir="auto">{{ m.mot }} <small class="num">{{ m.n }}</small></span>{% empty %}<span class="muet" style="background:none;padding:0">Pas encore d'avis négatif.</span>{% endfor %}</div>
+    </div>
+  </section>
+</div>
+
+<section class="carte" style="margin-top:18px" aria-labelledby="t-historique">
+  <div class="carte-tete" style="align-items:center;flex-wrap:wrap">
+    <div><h2 id="t-historique">Historique des analyses</h2><p>{{ liste.paginator.count }} avis{% if filtres.sentiment %} · filtre « {{ filtres.sentiment }} »{% endif %}</p></div>
+    <nav class="onglets" aria-label="Filtrer par sentiment">
+      {% for o in onglets %}
+      <a href="?{% if params_onglets %}{{ params_onglets }}&amp;{% endif %}{% if o.cle %}sentiment={{ o.cle }}{% endif %}" aria-current="{% if filtres.sentiment == o.cle %}true{% else %}false{% endif %}" class="{{ o.cle }}">
+        {% if o.cle %}<i class="cle-couleur c-{{ o.cle }}"></i>{% endif %}{{ o.nom }} <small class="num">{{ o.n }}</small></a>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="table-scroll">
+    <table class="donnees">
+      <thead><tr><th>Date</th><th>Avis</th><th>Sentiment</th><th>Confiance</th><th>Écriture</th><th>Modèle</th><th>Réf.</th></tr></thead>
+      <tbody>
+        {% for a in liste %}
+        <tr>
+          <td class="num faible" style="white-space:nowrap">{{ a.cree_le|date:"d/m/Y H:i" }}</td>
+          <td class="txt" dir="auto" title="{{ a.texte }}"><a class="lien-ligne" href="{% url 'analyse' a.id_requete %}">{{ a.texte }}</a></td>
+          <td><span class="pastille {{ a.sentiment }}">{{ a.get_sentiment_display }}</span></td>
+          <td><span class="mini {{ a.sentiment }}"><span class="rail"><i style="width: calc({{ a.confiance|unlocalize }} * 100%)"></i></span><span class="num">{% widthratio a.confiance 1 100 %} %</span></span></td>
+          <td class="muet">{{ a.get_ecriture_display }}</td>
+          <td class="muet">v{{ a.version_modele }}</td>
+          <td class="mono faible">{{ a.id_requete }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="muet" style="text-align:center;padding:36px">Aucun avis ne correspond. <a href="{% url 'accueil' %}">Analyser un avis</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if liste.paginator.num_pages > 1 %}
+  <div class="pagination">
+    <span class="num">Page {{ liste.number }} sur {{ liste.paginator.num_pages }}</span>
+    <nav aria-label="Pages">
+      {% if liste.has_previous %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ liste.previous_page_number }}">← Précédente</a>{% else %}<span class="inactif">← Précédente</span>{% endif %}
+      {% if liste.has_next %}<a href="?{% if params %}{{ params }}&amp;{% endif %}page={{ liste.next_page_number }}">Suivante →</a>{% else %}<span class="inactif">Suivante →</span>{% endif %}
+    </nav>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}

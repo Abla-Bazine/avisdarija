@@ -38,6 +38,11 @@ spec:
             httpGet: {path: /health, port: 8000}
             initialDelaySeconds: 15
             periodSeconds: 20
+          # Sans cette pause, un pod arrete fermait ses connexions avant que le Service ne cesse
+          # de lui envoyer du trafic : 23 echecs sur 1 329 requetes pendant deux mises a jour.
+          lifecycle:
+            preStop:
+              exec: {command: ["sleep", "5"]}
           resources:
             requests: {cpu: 100m, memory: 256Mi}
             limits: {cpu: 500m, memory: 512Mi}

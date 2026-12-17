@@ -1,5 +1,6 @@
 # Python
 __pycache__/
+.venv/
 *.pyc
 .pytest_cache/
 
@@ -9,6 +10,7 @@ __pycache__/
 
 # MLflow (base locale et artefacts)
 mlflow.db
+mlflow.db.*
 mlartifacts/
 mlruns/
 

@@ -12,6 +12,8 @@ class Analyse(models.Model):
     confiance = models.FloatField()
     ecriture = models.CharField(max_length=10, choices=ECRITURES)
     mots_decisifs = models.JSONField(default=list, blank=True)
+    probabilites = models.JSONField(default=dict, blank=True)
+    duree_ms = models.FloatField(null=True, blank=True)
     version_modele = models.PositiveIntegerField()
     id_requete = models.CharField(max_length=32, unique=True)
     cree_le = models.DateTimeField(auto_now_add=True)

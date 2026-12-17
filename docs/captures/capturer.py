@@ -18,8 +18,9 @@ AVIS_ARABE = "الخدمة خايبة بزاف ما عجبتنيش"
 def site(page, texte, nom):
     page.goto(SITE)
     page.fill("textarea", texte)
-    page.click("button")
-    page.wait_for_load_state()
+    page.click("button.btn")                      # le bouton Analyser (pas celui du theme)
+    page.wait_for_url("**/analyse/**")
+    page.wait_for_timeout(800)                    # fin de l'animation d'apparition
     page.screenshot(path=DOSSIER / nom, full_page=True)
 
 
