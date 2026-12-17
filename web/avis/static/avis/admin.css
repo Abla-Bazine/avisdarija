@@ -1,0 +1,235 @@
+/* AvisDarija : habillage de l'administration Django avec les couleurs du site (commun.css).
+   Les variables de Django sont reliees aux jetons du site : le theme clair / sombre suit donc
+   le meme reglage que le site. Le selecteur double l'emporte sur dark_mode.css de Django. */
+
+html:root, html[data-theme]:root {
+  --primary: var(--ink);
+  --secondary: var(--surface);
+  --accent: var(--pos);
+  --primary-fg: var(--ink);
+
+  --body-fg: var(--ink);
+  --body-bg: var(--page);
+  --body-quiet-color: var(--ink-3);
+  --body-medium-color: var(--ink-2);
+  --body-loud-color: var(--ink);
+
+  --header-color: var(--ink-2);
+  --header-branding-color: var(--ink);
+  --header-bg: var(--page);
+  --header-link-color: var(--ink);
+
+  --breadcrumbs-fg: var(--ink-3);
+  --breadcrumbs-link-fg: var(--ink-2);
+  --breadcrumbs-bg: transparent;
+
+  --link-fg: var(--pos);
+  --link-hover-color: var(--ink);
+  --link-selected-fg: var(--ink);
+
+  --hairline-color: var(--line);
+  --border-color: var(--line-2);
+  --error-fg: var(--ko);
+
+  --message-success-bg: color-mix(in srgb, var(--ok) 13%, var(--surface));
+  --message-warning-bg: color-mix(in srgb, #e0a100 15%, var(--surface));
+  --message-error-bg: var(--neg-soft);
+
+  --darkened-bg: var(--surface-2);
+  --selected-bg: var(--surface-2);
+  --selected-row: var(--pos-soft);
+
+  --button-fg: var(--btn-ink);
+  --button-bg: var(--btn);
+  --button-hover-bg: color-mix(in srgb, var(--btn) 82%, var(--page));
+  --default-button-bg: var(--btn);
+  --default-button-hover-bg: color-mix(in srgb, var(--btn) 82%, var(--page));
+  --close-button-bg: var(--surface-2);
+  --close-button-hover-bg: var(--grid);
+  --delete-button-bg: var(--neg);
+  --delete-button-hover-bg: color-mix(in srgb, var(--neg) 85%, #000);
+
+  --object-tools-fg: var(--ink);
+  --object-tools-bg: var(--surface);
+  --object-tools-hover-bg: var(--surface-2);
+
+  --font-family-primary: var(--police);
+  --font-family-monospace: var(--police-mono);
+}
+
+body { background: var(--page); color: var(--ink); font: 14.5px/1.55 var(--police); -webkit-font-smoothing: antialiased; }
+#container { min-width: 0; }
+
+/* ---------- En-tete du site (commun.css) : neutraliser les couleurs de lien de Django ---------- */
+.barre-haut a:link, .barre-haut a:visited { color: inherit; }
+.barre-haut .nav a:link, .barre-haut .nav a:visited { color: var(--ink-2); }
+.barre-haut .nav a:hover, .barre-haut .nav a[aria-current="page"] { color: var(--ink); }
+.compte { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+.compte-nom { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; padding: 0 6px 0 2px; }
+.compte-nom svg { color: var(--ink-3); }
+.compte a:link, .compte a:visited, .compte button {
+  font: 500 13px/1 var(--police); color: var(--ink-2); background: none; border: 0; cursor: pointer;
+  padding: 8px 8px; border-radius: 8px; text-decoration: none;
+}
+.compte a:hover, .compte button:hover { color: var(--ink); background: var(--surface); }
+.compte form { display: inline; margin: 0; }
+
+/* ---------- Mise en page : meme largeur que le site ---------- */
+nav[aria-label] > .breadcrumbs, .breadcrumbs {
+  max-width: 1180px; margin: 0 auto; padding: 22px 28px 0; background: none; border: 0;
+  font-size: 12.5px; color: var(--ink-3);
+}
+.breadcrumbs a:link, .breadcrumbs a:visited { color: var(--ink-2); text-decoration: none; }
+.breadcrumbs a:hover { color: var(--ink); }
+#container > .main { max-width: 1180px; width: 100%; margin: 0 auto; }
+#content { padding: 14px 28px 64px; }
+.dashboard #content { width: auto; max-width: 980px; }
+#content h1 { font: 650 28px/1.15 var(--police-titre); letter-spacing: -.02em; margin: 4px 0 22px; color: var(--ink); }
+#content h2 { font-family: var(--police-titre); }
+#footer { display: none; }
+
+/* ---------- Blocs : cartes du site ---------- */
+.module, #changelist .changelist-form-container, .inline-group, #changelist-filter, #content-related .module {
+  background: var(--surface); border-radius: var(--rayon); border: 0;
+  box-shadow: var(--ombre), inset 0 0 0 1px var(--line);
+}
+.module { overflow: hidden; margin-bottom: 18px; }
+.module h2, .module caption, .inline-group h2 {
+  background: transparent; color: var(--ink-3); padding: 16px 20px 8px;
+  font: 600 12px/1.3 var(--police); letter-spacing: .07em; text-transform: uppercase;
+}
+.module caption a:link, .module caption a:visited { color: var(--ink-3); }
+.module caption a:hover { color: var(--ink); }
+.dashboard .module table { width: 100%; }
+.dashboard .module table th, .dashboard .module table td { padding: 11px 20px; font-size: 14px; border-top: 1px solid var(--line); border-bottom: 0; }
+.dashboard .module table th a { font-weight: 600; color: var(--ink); }
+.dashboard .module table th a:hover { color: var(--pos); }
+.dashboard .module table td a { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-2); }
+.dashboard .module table td a:hover { color: var(--ink); }
+.module tr, #result_list tbody tr { background: transparent; }   /* pas de lignes rayees, comme le site */
+.dashboard .module table tr:hover { background: var(--surface-2); }
+#content-related { background: transparent; }
+#content-related .module h2 {
+  background: transparent; color: var(--ink-3); padding: 16px 20px 8px; margin: 0; border: 0;
+  font: 600 12px/1.3 var(--police); letter-spacing: .07em; text-transform: uppercase;
+}
+#recent-actions-module { padding-bottom: 12px; }
+#recent-actions-module h3 { padding: 4px 20px 0; font: 600 13.5px/1.3 var(--police); color: var(--ink-2); }
+#recent-actions-module p, #recent-actions-module ul { padding: 0 20px; color: var(--ink-3); font-size: 13.5px; }
+.module ul.actionlist { margin-left: 20px; }
+
+/* ---------- Liste des analyses ---------- */
+#changelist { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; padding: 0; }
+#changelist .changelist-form-container { padding: 0; overflow: hidden; }
+#changelist .results { overflow-x: auto; }
+#result_list td, #result_list th { white-space: nowrap; }
+#result_list tbody th { font-weight: 400; }
+#result_list .field-date a:link, #result_list .field-date a:visited { color: var(--ink-2); font-weight: 400; font-variant-numeric: tabular-nums; }
+#result_list .field-extrait a:link, #result_list .field-extrait a:visited { color: var(--ink); font-weight: 400; }
+#result_list .field-extrait a:hover, #result_list .field-date a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-3); }
+#result_list .field-id_req { font-family: var(--police-mono); font-size: 12.5px; color: var(--ink-3); }
+#changelist #toolbar, #changelist .actions {
+  background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 14px 18px; margin: 0;
+}
+#changelist #toolbar form input[type="text"], #searchbar { width: 260px; }
+#changelist table thead th {
+  background: transparent; color: var(--ink-3); font: 600 12px/1.3 var(--police); text-transform: none;
+  letter-spacing: 0; border-top: 0; border-bottom: 1px solid var(--line-2); padding: 0;
+}
+#changelist table thead th .text a, #changelist table thead th .text span { padding: 11px 12px; color: var(--ink-3); }
+#changelist table thead th .text a:hover { color: var(--ink); background: var(--surface-2); }
+#changelist table thead th.sorted .text a { color: var(--ink); }
+#changelist table tbody td, #changelist table tbody th { padding: 11px 12px; border-bottom: 1px solid var(--line); border-top: 0; vertical-align: middle; font-size: 14px; }
+#changelist table tbody tr:hover { background: var(--surface-2); }
+#changelist table tbody tr.selected { background: var(--selected-row); }
+.paginator { padding: 12px 18px; border: 0; color: var(--ink-3); font-size: 13px; background: transparent; }
+.paginator a:link, .paginator a:visited, .paginator .this-page { border-radius: 8px; padding: 4px 9px; }
+.paginator a:link, .paginator a:visited { background: var(--surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-2); }
+
+#changelist-filter { overflow: hidden; margin-left: 18px; flex-basis: 230px; }
+#changelist-filter h2 {
+  background: transparent; color: var(--ink); font: 600 15px/1.3 var(--police-titre); text-transform: none;
+  letter-spacing: 0; padding: 16px 18px 6px; border: 0;
+}
+#changelist-filter h3 { font: 600 12px/1.3 var(--police); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); padding: 0 18px; margin: 16px 0 6px; }
+#changelist-filter details summary { padding: 0 18px; }
+#changelist-filter ul { padding: 0 10px 6px; border-bottom: 1px solid var(--line); margin: 0; }
+#changelist-filter li { margin: 1px 0; }
+#changelist-filter li a:link, #changelist-filter li a:visited { display: block; color: var(--ink-2); padding: 5px 8px; border-radius: 7px; }
+#changelist-filter li a:hover { color: var(--ink); background: var(--surface-2); }
+#changelist-filter li.selected { border-left: 0; padding-left: 0; margin-left: 0; }
+#changelist-filter li.selected a:link, #changelist-filter li.selected a:visited { color: var(--ink); background: var(--surface-2); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+#changelist-filter #changelist-filter-extra-actions { padding: 4px 18px 10px; margin: 0; border-bottom: 1px solid var(--line); }
+#changelist-filter #changelist-filter-extra-actions a { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: var(--ink-3); }
+
+/* Pastilles de sentiment dans la liste (commun.css) */
+#result_list .pastille { font-size: 12px; }
+
+/* ---------- Formulaires et fiche d'une analyse ---------- */
+fieldset.module { padding: 6px 0 4px; }
+.form-row { padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.form-row:last-child { border-bottom: 0; }
+.aligned label, .aligned .flex-container > label { color: var(--ink-2); font-weight: 500; }
+.readonly { color: var(--ink); }
+input, textarea, select, .vTextField {
+  font-family: var(--police); color: var(--ink); background: var(--surface-2);
+  border: 1px solid var(--line-2); border-radius: 9px; padding: 7px 10px;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--pos); box-shadow: 0 0 0 4px var(--pos-soft); background: var(--surface); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--pos); }
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 10px; padding: 10px 16px;
+  font: 600 13.5px/1 var(--police); cursor: pointer;
+}
+.submit-row { background: transparent; border: 0; padding: 14px 0; }
+.submit-row a.deletelink:link, .submit-row a.deletelink:visited, .submit-row a.closelink {
+  border-radius: 10px; padding: 10px 16px; font: 600 13.5px/1 var(--police); height: auto;
+}
+.submit-row a.closelink:link, .submit-row a.closelink:visited { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.object-tools a:link, .object-tools a:visited {
+  border-radius: 999px; padding: 7px 14px; font: 500 12.5px/1 var(--police); text-transform: none; letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.object-tools a:hover { background: var(--surface-2); color: var(--ink); }
+
+ul.messagelist li { border-radius: 12px; margin-bottom: 10px; color: var(--ink); font-size: 14px; padding: 12px 16px 12px 42px; background-position: 16px 14px; }
+.errornote { border-radius: 12px; border: 0; background: var(--neg-soft); color: var(--ink); padding: 12px 16px; }
+
+/* ---------- Barre laterale (desactivee dans urls.py, gardee coherente au cas ou) ---------- */
+#nav-sidebar { background: transparent; border-right: 1px solid var(--line); padding: 14px 12px; }
+#nav-sidebar .module { box-shadow: none; background: transparent; }
+#nav-sidebar .module th a, #nav-sidebar .module td a { color: var(--ink-2); }
+#nav-sidebar .current-model { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+#nav-sidebar .current-model th a { color: var(--ink); font-weight: 600; }
+#nav-filter { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 9px; }
+.toggle-nav-sidebar { background: transparent; border-right: 1px solid var(--line); color: var(--ink-3); }
+.toggle-nav-sidebar:hover, .toggle-nav-sidebar:focus { background: var(--surface-2); }
+
+/* ---------- Page de connexion ---------- */
+body.login { background: var(--page); }
+body.login #container {
+  width: 400px; margin: 9vh auto 40px; border: 0; border-radius: 18px; overflow: hidden;
+  background: var(--surface); box-shadow: var(--ombre-haute), inset 0 0 0 1px var(--line);
+}
+body.login .barre-haut { position: static; background: var(--surface); }
+body.login .barre-haut .dedans { padding: 16px 22px; }
+body.login .barre-haut .nav, body.login .barre-haut .etat { display: none; }
+body.login #content { padding: 22px 26px 26px; }
+body.login .form-row { padding: 6px 0; border: 0; }
+body.login .form-row label { display: block; color: var(--ink-2); font-weight: 500; margin-bottom: 6px; padding: 0; float: none; width: auto; }
+body.login .form-row #id_username, body.login .form-row #id_password { width: 100%; padding: 10px 12px; font-size: 15px; }
+body.login .submit-row { padding: 14px 0 0; margin: 0; }
+body.login .submit-row input { width: 100%; padding: 13px 16px; font-size: 14.5px; }
+
+/* ---------- Fiche d'une analyse (champs mis en forme dans admin.py) ---------- */
+.fiche-probas { display: grid; gap: 7px; width: 420px; max-width: 100%; }
+.fiche-probas .proba { display: grid; grid-template-columns: 70px minmax(0, 1fr) 46px; align-items: center; gap: 10px; font-size: 13.5px; }
+.fiche-probas .rail { height: 8px; border-radius: 999px; background: var(--grid); overflow: hidden; }
+.fiche-probas .rail i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.fiche-probas .val { text-align: right; font-variant-numeric: tabular-nums; }
+.fiche-mots { display: flex; flex-wrap: wrap; gap: 6px; }
+.fiche-mots span { font-size: 13px; padding: 4px 9px; border-radius: 8px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.fiche-mots small { color: var(--ink-3); margin-left: 5px; font-variant-numeric: tabular-nums; }
+.lien-site:link, .lien-site:visited { color: var(--pos); font-weight: 500; text-decoration: none; }
+.lien-site:hover { text-decoration: underline; }

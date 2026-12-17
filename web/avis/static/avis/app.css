@@ -1,63 +1,6 @@
-/* AvisDarija : interface du site.
-   Couleurs des sentiments : echelle divergente rouge (negatif) -> gris (neutre) -> bleu (positif),
-   validee pour les daltoniens (script validate_palette du skill dataviz), en clair et en sombre.
+/* AvisDarija : interface du site (les couleurs et l'en-tete sont dans commun.css).
    Le texte reste dans les encres neutres ; la couleur est portee par les pastilles et les barres. */
 
-:root {
-  color-scheme: light;
-  --page: #f5f6f8;
-  --surface: #ffffff;
-  --surface-2: #f8f9fb;
-  --ink: #14161c;
-  --ink-2: #5b6170;
-  --ink-3: #8a8f9c;
-  --line: rgba(17, 20, 28, .08);
-  --line-2: rgba(17, 20, 28, .14);
-  --grid: #e9eaee;
-  --axis: #c2c5cc;
-  --neg: #e5484d;
-  --neu: #8b8d98;
-  --pos: #2f7fe0;
-  --neg-soft: rgba(229, 72, 77, .12);
-  --neu-soft: rgba(139, 141, 152, .14);
-  --pos-soft: rgba(47, 127, 224, .12);
-  --btn: #14161c;
-  --btn-ink: #ffffff;
-  --ok: #0a8f1f;
-  --ko: #dc3c3d;
-  --ombre: 0 1px 2px rgba(17, 20, 28, .04), 0 4px 16px rgba(17, 20, 28, .04);
-  --ombre-haute: 0 2px 6px rgba(17, 20, 28, .06), 0 16px 40px rgba(17, 20, 28, .08);
-  --rayon: 14px;
-  --police: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --police-titre: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --police-arabe: "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
-  --police-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
-    color-scheme: dark;
-    --page: #0e1015; --surface: #15171d; --surface-2: #1a1d24;
-    --ink: #eef0f4; --ink-2: #a3a8b5; --ink-3: #737987;
-    --line: rgba(255, 255, 255, .07); --line-2: rgba(255, 255, 255, .13);
-    --grid: #262931; --axis: #3c404a;
-    --neg: #eb6263; --neu: #9a9ca6; --pos: #338ced;
-    --neg-soft: rgba(235, 98, 99, .16); --neu-soft: rgba(154, 156, 166, .16); --pos-soft: rgba(51, 140, 237, .16);
-    --btn: #eef0f4; --btn-ink: #14161c; --ok: #53c556; --ko: #eb6263;
-    --ombre: 0 1px 2px rgba(0, 0, 0, .3); --ombre-haute: 0 12px 40px rgba(0, 0, 0, .45);
-  }
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --page: #0e1015; --surface: #15171d; --surface-2: #1a1d24;
-  --ink: #eef0f4; --ink-2: #a3a8b5; --ink-3: #737987;
-  --line: rgba(255, 255, 255, .07); --line-2: rgba(255, 255, 255, .13);
-  --grid: #262931; --axis: #3c404a;
-  --neg: #eb6263; --neu: #9a9ca6; --pos: #338ced;
-  --neg-soft: rgba(235, 98, 99, .16); --neu-soft: rgba(154, 156, 166, .16); --pos-soft: rgba(51, 140, 237, .16);
-  --btn: #eef0f4; --btn-ink: #14161c; --ok: #53c556; --ko: #eb6263;
-  --ombre: 0 1px 2px rgba(0, 0, 0, .3); --ombre-haute: 0 12px 40px rgba(0, 0, 0, .45);
-}
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -75,45 +18,6 @@ a { color: inherit; }
 .faible { color: var(--ink-3); }
 .num { font-variant-numeric: tabular-nums; }
 
-/* ---------- En-tete ---------- */
-.barre-haut {
-  position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(14px);
-  background: color-mix(in srgb, var(--page) 82%, transparent); border-bottom: 1px solid var(--line);
-}
-.barre-haut .dedans { max-width: 1180px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: center; gap: 28px; }
-.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.marque-logo {
-  width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
-  background: var(--btn); color: var(--btn-ink);
-}
-.marque-nom { font: 650 16px/1.1 var(--police-titre); letter-spacing: -.01em; }
-.marque-nom small { display: block; font: 400 11.5px/1.3 var(--police); color: var(--ink-3); letter-spacing: 0; }
-.nav { display: flex; gap: 4px; }
-.nav a {
-  text-decoration: none; color: var(--ink-2); padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 500;
-  display: inline-flex; align-items: center; gap: 7px; transition: background .15s, color .15s;
-}
-.nav a:hover { background: var(--surface); color: var(--ink); }
-.nav a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.droite { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.etat {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-2);
-  padding: 5px 11px 5px 9px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
-}
-.etat .point { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
-.etat.ko .point { background: var(--ko); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ko) 22%, transparent); }
-.bouton-icone {
-  width: 34px; height: 34px; border-radius: 9px; border: 0; cursor: pointer; display: grid; place-items: center;
-  background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line);
-}
-.bouton-icone:hover { color: var(--ink); }
-.icone-lune { display: none; }
-:root[data-theme="dark"] .icone-soleil { display: none; }
-:root[data-theme="dark"] .icone-lune { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .icone-soleil { display: none; }
-  :root:not([data-theme]) .icone-lune { display: block; }
-}
 
 /* ---------- Mise en page ---------- */
 main { max-width: 1180px; margin: 0 auto; padding: 36px 28px 72px; }
@@ -211,10 +115,6 @@ kbd { font: 500 11px/1 var(--police-mono); padding: 3px 6px; border-radius: 5px;
 .legende-ligne span { display: inline-flex; align-items: center; gap: 7px; }
 .cle-couleur { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
 .cle-souligne { width: 16px; border-bottom: 2px dashed var(--ink-3); display: inline-block; }
-.positif { --accent: var(--pos); --doux: var(--pos-soft); }
-.negatif { --accent: var(--neg); --doux: var(--neg-soft); }
-.neutre { --accent: var(--neu); --doux: var(--neu-soft); }
-.c-positif { background: var(--pos); } .c-negatif { background: var(--neg); } .c-neutre { background: var(--neu); }
 .section-titre { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 26px 0 12px; }
 
 .probas { display: grid; gap: 10px; }
@@ -258,11 +158,6 @@ kbd { font: 500 11px/1 var(--police-mono); padding: 3px 6px; border-radius: 5px;
 .etapes b { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); }
 
 /* ---------- Listes et pastilles ---------- */
-.pastille {
-  display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: var(--ink);
-  padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--doux); white-space: nowrap;
-}
-.pastille::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .recentes { list-style: none; margin: 0; padding: 0; }
 .recentes li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; }
 .recentes li:first-child { border-top: 0; padding-top: 2px; }

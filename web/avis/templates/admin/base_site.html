@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{# Administration Django habillee comme le site : memes couleurs, meme en-tete, meme bouton de theme. #}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} · {{ site_title }}{% endblock %}
+
+{# Theme : le meme reglage que le site (localStorage "theme"), pose avant l'affichage pour eviter un flash. #}
+{% block dark-mode-vars %}
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+{% endblock %}
+
+{# Dans extrahead et non extrastyle : ces feuilles passent apres celles de Django (changelists.css, forms.css...). #}
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'avis/commun.css' %}">
+  <link rel="stylesheet" href="{% static 'avis/admin.css' %}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2314161c'/%3E%3Cpath d='M9 11.5A2.5 2.5 0 0 1 11.5 9h9a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H15l-4 3.5V20h0.5' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="{% static 'avis/app.js' %}" defer></script>
+{% endblock %}
+
+{% block header %}{% include "avis/_entete.html" with page="admin" %}{% endblock %}
+
+{% block nav-global %}{% endblock %}

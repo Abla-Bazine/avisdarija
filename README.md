@@ -122,7 +122,9 @@ le PC n'a que 8 Go de RAM.
 
 **Le port 8000 n'est pas utilisé**, parce qu'il est pris par un autre projet quand Docker tourne. L'API locale est sur 8010.
 
-Administration Django : créer un compte une fois avec `python web/manage.py createsuperuser`.
+Administration Django (http://127.0.0.1:8080/admin/) : créer un compte une fois avec
+`python web/manage.py createsuperuser`. Elle reprend l'en-tête et les couleurs du site ; les analyses
+y sont en lecture seule (elles viennent de l'API), filtrables par sentiment, écriture et version du modèle.
 
 Remplir le tableau de bord avec les avis de démonstration (84 avis de clients d'une boutique en
 ligne, `web/avis/demo/avis_entreprise.tsv`), l'API étant lancée :

@@ -17,9 +17,9 @@ API_KEY = os.getenv("API_KEY", "")
 API_TIMEOUT = float(os.getenv("API_TIMEOUT", "5"))
 
 INSTALLED_APPS = [
+    "avis",   # en premier : ses gabarits admin/ (habillage du site) passent avant ceux de Django
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "avis",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

@@ -7,8 +7,9 @@
   var bascule = document.getElementById("bascule-theme");
   if (bascule) {
     bascule.addEventListener("click", function () {
-      var sombre = racine.getAttribute("data-theme") === "dark" ||
-        (!racine.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+      var theme = racine.getAttribute("data-theme");     // "auto" (ancienne valeur de l'admin) = systeme
+      var sombre = theme === "dark" ||
+        ((!theme || theme === "auto") && matchMedia("(prefers-color-scheme: dark)").matches);
       var nouveau = sombre ? "light" : "dark";
       racine.setAttribute("data-theme", nouveau);
       try { localStorage.setItem("theme", nouveau); } catch (e) {}
